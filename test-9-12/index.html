@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test: 9–12-darslar</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: #1e293b;
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .bar { height: 6px; background: #334155; border-radius: 3px; margin-bottom: 24px; }
+    .bar div { height: 100%; width: 0; background: #38bdf8; border-radius: 3px; transition: width .3s; }
+    h1 { font-size: 22px; line-height: 1.4; margin-bottom: 20px; }
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .option:hover { border-color: #64748b; }
+    .option.selected { border-color: #38bdf8; background: #0c4a6e; }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      color: #0f172a;
+      background: #38bdf8;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    .score { font-size: 56px; font-weight: 700; color: #38bdf8; margin: 8px 0; }
+    .center { text-align: center; }
+    .muted { color: #94a3b8; }
+    .mistakes { text-align: left; margin-top: 28px; }
+    .mistakes h2 { font-size: 17px; margin-bottom: 12px; }
+    .mistake { background: #0f172a; border-radius: 10px; padding: 14px 16px; margin-bottom: 10px; font-size: 15px; line-height: 1.5; }
+    .wrong { color: #f87171; }
+    .right { color: #4ade80; }
+  </style>
+</head>
+<body>
+  <div class="card" id="app"></div>
+
+  <script>
+    // a: variantlar, c: to'g'ri javobning indeksi
+    const QUESTIONS = [
+      {"q": "Tailwind CSS qanday yondashuvga asoslangan?", "a": ["Tayyor komponentlar (tugma, navbar) beradi", "Utility-first: har biri bitta CSS xususiyatini bajaradigan kichik classlar", "Stillar faqat JavaScript orqali yoziladi", "Stillar faqat alohida CSS faylda yoziladi"], "c": 1},
+      {"q": "Tailwind CDN <script> tegini qayerga qo'yish kerak?", "a": ["<body> oxiriga", "<footer> ichiga", "<head> ichiga", "Alohida CSS faylga"], "c": 2},
+      {"q": "p-6 classi qaysi CSS qiymatiga teng?", "a": ["padding: 6px", "margin: 24px", "padding: 16px", "padding: 24px"], "c": 3},
+      {"q": "Qaysi class to'g'ri yozilgan va ishlaydi?", "a": ["bg-blue-500", "bg-blue", "background-blue", "bg-blu-500"], "c": 0},
+      {"q": "To'liq doira yoki oval shakl beradigan class qaysi?", "a": ["rounded-lg", "rounded-xl", "rounded-full", "border-2"], "c": 2},
+      {"q": "justify-between classi ishlashi uchun konteynerga qaysi class kerak?", "a": ["block", "flex", "hidden", "text-center"], "c": 1},
+      {"q": "items-center qaysi CSS xususiyatiga teng?", "a": ["justify-content: center", "text-align: center", "flex-direction: column", "align-items: center"], "c": 3},
+      {"q": "grid-cols-3 nima qiladi?", "a": ["Konteynerni 3 ta teng ustunga bo'ladi", "Elementni 3 ta ustunga cho'zadi", "3 ta qator yaratadi", "Ustunlar orasiga 3px bo'shliq beradi"], "c": 0},
+      {"q": "gap-4 qaysi qiymatga teng?", "a": ["gap: 4px", "gap: 8px", "gap: 16px", "gap: 40px"], "c": 2},
+      {"q": "Class nomida xato (masalan, text-blu-500) yozilsa nima bo'ladi?", "a": ["Brauzer xato xabarini chiqaradi", "Xato xabari chiqmaydi, stil shunchaki qo'llanmaydi", "Sahifa umuman ochilmaydi", "Tailwind uni avtomatik tuzatadi"], "c": 1},
+      {"q": "md: prefiksi qaysi ekran kengligidan boshlab ishlaydi?", "a": ["375px", "640px", "1024px", "768px"], "c": 3},
+      {"q": "grid-cols-1 md:grid-cols-3 yozuvi nimani anglatadi?", "a": ["Mobilda 1 ustun, md kenglikdan boshlab 3 ustun", "Mobilda 3 ustun, katta ekranda 1 ustun", "Har doim 3 ustun", "Faqat md ekranda ko'rinadi"], "c": 0},
+      {"q": "Sichqoncha element ustiga kelganda fon rangini o'zgartirish uchun qaysi yozuv ishlatiladi?", "a": ["focus:bg-blue-700", "active:bg-blue-700", "hover:bg-blue-700", "md:bg-blue-700"], "c": 2},
+      {"q": "Qorong'i rejim (dark mode) uchun stillar qaysi prefiks bilan yoziladi?", "a": ["night:", "dark:", "black:", "lg:"], "c": 1},
+      {"q": "hidden md:flex berilgan menyu qanday ishlaydi?", "a": ["Har doim yashirin turadi", "Har doim ko'rinadi", "Mobilda ko'rinadi, md kenglikdan boshlab yashirinadi", "Mobilda yashirin, md kenglikdan boshlab ko'rinadi"], "c": 3},
+      {"q": "Rang o'zgarishi sakrab emas, silliq bo'lishi uchun qaysi class qo'shiladi?", "a": ["transition", "shadow", "rounded", "flex"], "c": 0},
+      {"q": "Figma dizaynini kodga aylantirishda birinchi qadam nima?", "a": ["Darhol Tailwind classlarini yozish", "Ranglarni tasodifiy tanlash", "Dizaynni tahlil qilish: qator/ustun, takrorlanadigan komponentlar, rang va shrift", "Faqat mobil ko'rinishni qurish"], "c": 2},
+      {"q": "Foni shaffof bo'lishi kerak bo'lgan rasm uchun qaysi format mos?", "a": ["JPG", "PNG", "TXT", "MP4"], "c": 1},
+      {"q": "Responsive tekshiruv uchun darsda qaysi uchta kenglik tavsiya qilingan?", "a": ["100px, 200px, 300px", "320px, 480px, 640px", "1920px, 2560px, 3840px", "375px, 768px, 1280px"], "c": 3},
+      {"q": "Yakuniy loyihaning uchta asosiy talabi qaysi?", "a": ["Semantik HTML5, Tailwind CSS va 3 qurilmada responsive", "JavaScript, React va Node.js", "Faqat chiroyli ranglar", "SASS, Bootstrap va jQuery"], "c": 0}
+    ];
+
+    const app = document.getElementById("app");
+    const TIME_PER_QUESTION = 60; // har bir savol uchun vaqt (soniya)
+    let quiz, index, selected, mistakes, timer;
+
+    // Fisher–Yates aralashtirish
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text; // teglar matn sifatida chiqadi
+      return node;
+    }
+
+    function start() {
+      // Savollar ham, har bir savolning variantlari ham aralashtiriladi
+      quiz = shuffle(QUESTIONS).map(item => ({
+        q: item.q,
+        correct: item.a[item.c],
+        options: shuffle(item.a)
+      }));
+      index = 0;
+      mistakes = [];
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const item = quiz[index];
+      selected = null;
+      app.innerHTML = "";
+
+      const top = el("div", "top");
+      const clock = el("span", "", "⏱ " + TIME_PER_QUESTION + " s");
+      top.append(el("span", "", "9–12-darslar bo'yicha test"), clock, el("span", "", (index + 1) + " / " + quiz.length));
+      const bar = el("div", "bar");
+      const fill = el("div");
+      fill.style.width = (index / quiz.length * 100) + "%";
+      bar.append(fill);
+
+      const next = el("button", "btn", index === quiz.length - 1 ? "Yakunlash" : "Keyingi");
+      const goNext = () => {
+        clearInterval(timer);
+        item.yours = selected;
+        if (selected !== item.correct) mistakes.push(item);
+        index++;
+        index < quiz.length ? showQuestion() : showResult();
+      };
+      next.onclick = goNext;
+
+      // Vaqt tugasa, belgilangan javob (bo'lsa) bilan avtomatik keyingi savolga o'tadi
+      let left = TIME_PER_QUESTION;
+      clearInterval(timer);
+      timer = setInterval(() => {
+        left--;
+        clock.textContent = "⏱ " + left + " s";
+        if (left <= 10) clock.className = "wrong";
+        if (left <= 0) goNext();
+      }, 1000);
+
+      app.append(top, bar, el("h1", "", item.q));
+      const letters = ["A", "B", "C", "D"];
+      item.options.forEach((opt, i) => {
+        const btn = el("button", "option", letters[i] + ") " + opt);
+        btn.onclick = () => {
+          selected = opt;
+          app.querySelectorAll(".option").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        };
+        app.append(btn);
+      });
+      app.append(next);
+    }
+
+    function showResult() {
+      const total = quiz.length;
+      const correct = total - mistakes.length;
+      app.innerHTML = "";
+
+      const box = el("div", "center");
+      box.append(
+        el("p", "muted", "Test yakunlandi"),
+        el("div", "score", correct + " / " + total),
+        el("p", "", "To'g'ri javoblar soni: " + correct + " ta (" + Math.round(correct / total * 100) + "%)")
+      );
+      const again = el("button", "btn", "Qayta boshlash");
+      again.onclick = start;
+      box.append(again);
+      app.append(box);
+
+      // Barcha savollar to'g'ri javobi bilan ko'rsatiladi (belgilanmaganlari ham)
+      const list = el("div", "mistakes");
+      list.append(el("h2", "", "Barcha savollar va to'g'ri javoblar:"));
+      quiz.forEach((m, i) => {
+        const row = el("div", "mistake");
+        row.append(el("div", "", (i + 1) + ". " + m.q));
+        if (m.yours === null) {
+          row.append(el("div", "muted", "Javob berilmagan"));
+        } else if (m.yours !== m.correct) {
+          row.append(el("div", "wrong", "Sizning javobingiz: " + m.yours));
+        }
+        row.append(el("div", "right", (m.yours === m.correct ? "✓ To'g'ri javob berdingiz: " : "To'g'ri javob: ") + m.correct));
+        list.append(row);
+      });
+      app.append(list);
+    }
+
+    start();
+  </script>
+</body>
+</html>
