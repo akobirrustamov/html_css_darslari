@@ -1,6 +1,6 @@
 # HTML, CSS & Tailwind — 0 dan Hero darajasigacha
 
-HTML, CSS, SASS/SCSS va Tailwind CSS bo'yicha 16 ta moduldan iborat amaliy kurs. Dars noldan boshlanadi va Figma dizaynini Tailwind'da yig'ish hamda yakuniy loyiha bilan tugaydi.
+HTML, CSS va Tailwind CSS bo'yicha 12 ta moduldan iborat amaliy kurs. Dars noldan boshlanadi va Figma dizaynini Tailwind'da yig'ish hamda yakuniy loyiha bilan tugaydi.
 
 ## 📢 Video darslar Telegram kanalda
 
@@ -18,14 +18,10 @@ Video darslar [**@html_css_dars_att**](https://t.me/html_css_dars_att) Telegram 
 | 06 | CSS Inheritance, Object-fit va Retina Display | [06-inheritance-object-fit](06-inheritance-object-fit) |
 | 07 | CSS Display (Block, Inline, Inline-Block) | [07-css-display](07-css-display) |
 | 08 | CSS Position (Relative, Absolute, Fixed, Sticky) | [08-css-position](08-css-position) |
-| 09 | Pseudo-classes, Pseudo-elements va Gradientlar | [09-pseudo-gradient](09-pseudo-gradient) |
-| 10 | Transform, Transition va Animatsiyalar | [10-transform-transition-animation](10-transform-transition-animation) |
-| 11 | Adaptiv dizayn (Responsive) va Media Queries | [11-responsive-media-query](11-responsive-media-query) |
-| 12 | SASS/SCSS preprotsessori | [12-sass-scss](12-sass-scss) |
-| 13 | Tailwind CSS'ga kirish va sozlash | [13-tailwind-kirish](13-tailwind-kirish) |
-| 14 | Tailwind CSS bilan adaptiv UI va komponentlar | [14-tailwind-responsive](14-tailwind-responsive) |
-| 15 | Figma dizaynni Tailwind CSS'da noldan yig'ish | [15-figma-tailwind](15-figma-tailwind) |
-| 16 | Yakuniy loyiha (imtihon) | [16-yakuniy-loyiha](16-yakuniy-loyiha) |
+| 09 | Tailwind CSS'ga kirish va sozlash | [09-tailwind-kirish](09-tailwind-kirish) |
+| 10 | Tailwind CSS bilan adaptiv UI va komponentlar | [10-tailwind-responsive](10-tailwind-responsive) |
+| 11 | Figma dizaynni Tailwind CSS'da noldan yig'ish | [11-figma-tailwind](11-figma-tailwind) |
+| 12 | Yakuniy loyiha (imtihon) | [12-yakuniy-loyiha](12-yakuniy-loyiha) |
 
 ## 🚀 Qanday foydalanish kerak
 
@@ -40,7 +36,7 @@ Hech narsa o'rnatish shart emas: faqat brauzer va kod muharriri (masalan, [VS Co
 
 ## 🛠 Texnologiyalar
 
-HTML5 · CSS3 · SASS/SCSS · Tailwind CSS · Figma
+HTML5 · CSS3 · Tailwind CSS · Figma
 
 ---
 

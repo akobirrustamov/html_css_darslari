@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>15-modul · Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish</title>
+<title>11-modul · Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish</title>
 <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body class="deck" data-lesson="15">
 
 <div class="deck-bar">
   <a class="home" href="../index.html">← Kurs</a>
-  <span class="title">15-modul · Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish</span>
+  <span class="title">11-modul · Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish</span>
   <span class="spacer"></span>
   <div class="deck-tools">
     <button class="tool" data-overview type="button" title="Slaydlar ro'yxati (O)">☰</button>
@@ -24,7 +24,7 @@
 
 <!-- ===== 1 ===== -->
 <section class="slide cover">
-  <div class="lesson-no">15-modul</div>
+  <div class="lesson-no">11-modul</div>
   <h1>Figma dizaynni Tailwind CSS'da<br>nol qiymatdan yig'ish</h1>
   <p>Sizga hozir shunday vaziyat kelib tushdi deb tasavvur qiling: mijoz Figma havolasini yuboradi va aytadi — «ana shu dizaynni saytga aylantirib bering, ertaga kerak». Hech qanday tayyor kod yo'q, faqat rasmlar va o'lchamlar. Bugun siz aynan shu muammoni hal qiladigan aniq, tartibli ish jarayonini (workflow) — Figma'dan tayyor, responsive Tailwind kodigacha — bosqichma-bosqich real loyiha ustida qo'llaysiz.</p>
   <div class="cover-plan">
@@ -64,7 +64,7 @@
   </div>
   <div class="note tip">
     <span class="note-t">Bu — kursning eng «amaliy» darsi</span>
-    <p>Nazariya minimal — bugungi 15 daqiqaning katta qismi jonli kod yozishga sarflanadi. Bu, aslida, sizni real ish joyida kutayotgan aynan shu vazifa: 16-modulda esa sizga alohida, shaxsiy dizayn-brif beriladi va butun kursda o'rgangan hamma narsani birlashtirib, mustaqil yakuniy loyiha qurishingiz kerak bo'ladi.</p>
+    <p>Nazariya minimal — bugungi 15 daqiqaning katta qismi jonli kod yozishga sarflanadi. Bu, aslida, sizni real ish joyida kutayotgan aynan shu vazifa: 12-modulda esa sizga alohida, shaxsiy dizayn-brif beriladi va butun kursda o'rgangan hamma narsani birlashtirib, mustaqil yakuniy loyiha qurishingiz kerak bo'ladi.</p>
   </div>
 </section>
 
@@ -72,7 +72,7 @@
 <section class="slide">
   <span class="eyebrow">Reja 1 · Nega Tailwind</span>
   <h2>Bir xil dizayn, ikki xil yo'l</h2>
-  <p>12-modulda SCSS, 13–14-modullarda Tailwind'ning utility-first tezligini o'rgandingiz. Bugun aynan shu tezlikdan foydalanib, Figma'dan olingan bitta navbar'ni sof CSS bilan emas, balki to'g'ridan-to'g'ri Tailwind class'lari bilan — alohida CSS fayl yozmasdan — qurib olamiz.</p>
+  <p>09–10-modullarda Tailwind'ning utility-first tezligini o'rgandingiz. Bugun aynan shu tezlikdan foydalanib, Figma'dan olingan bitta navbar'ni sof CSS bilan emas, balki to'g'ridan-to'g'ri Tailwind class'lari bilan — alohida CSS fayl yozmasdan — qurib olamiz.</p>
 
   <div class="vs">
     <div class="no">
@@ -263,7 +263,7 @@
 <section class="slide">
   <span class="eyebrow">Amaliy · Hero</span>
   <h2>Amaliy: Hero — sarlavha, tavsif, CTA, rasm</h2>
-  <p>Tahlil: mobilda matn va rasm ustma-ust (<code class="inline">flex-col</code>), <code class="inline">md:</code>dan boshlab yonma-yon (<code class="inline">md:flex-row</code>); sarlavha o'lchami ham ekranga qarab o'sishi kerak (<code class="inline">text-3xl md:text-5xl</code>) — bu 11-modulda o'rgangan mobile-first tamoyilining Tailwind'dagi ko'rinishi.</p>
+  <p>Tahlil: mobilda matn va rasm ustma-ust (<code class="inline">flex-col</code>), <code class="inline">md:</code>dan boshlab yonma-yon (<code class="inline">md:flex-row</code>); sarlavha o'lchami ham ekranga qarab o'sishi kerak (<code class="inline">text-3xl md:text-5xl</code>) — bu 10-modulda o'rgangan mobile-first tamoyilining Tailwind'dagi ko'rinishi.</p>
 
 <pre class="code" data-lang="html" data-label="hero.html"><code>&lt;section class="max-w-6xl mx-auto px-6 py-16 flex
                 flex-col md:flex-row items-center gap-12"&gt;
@@ -477,7 +477,7 @@
 <section class="slide">
   <span class="eyebrow">Reja 3 · Arxitektura</span>
   <h2>Kodni optimallashtirish va toza arxitektura</h2>
-  <p>9–10-modullarda gradient-kartochka va spinner/modal komponentlarini yaratganda «bir xil ko'rinishga bitta umumiy CSS class» degan DRY qoidasini qo'llagan edingiz. Tailwind'da alohida class yozilmagani uchun bu qoida boshqacha ko'rinishda qo'llaniladi: <b>butun class to'plamini «shablon» (reusable pattern) sifatida ko'chirasiz.</b></p>
+  <p>Sof CSS'da «bir xil ko'rinishga bitta umumiy CSS class» degan DRY qoidasi qo'llanadi. Tailwind'da alohida class yozilmagani uchun bu qoida boshqacha ko'rinishda qo'llaniladi: <b>butun class to'plamini «shablon» (reusable pattern) sifatida ko'chirasiz.</b></p>
 
   <div class="cols">
     <div>
@@ -561,7 +561,7 @@
     </div>
   </div>
   <div class="note tip">
-    <span class="note-t">Bu — 16-modulga to'g'ridan-to'g'ri tayyorgarlik</span>
+    <span class="note-t">Bu — 12-modulga to'g'ridan-to'g'ri tayyorgarlik</span>
     <p>Yakuniy loyihada sizdan aynan shu ko'nikmalar kutiladi: dizayn-brifni tahlil qilish, Tailwind bilan tez qurish va DevTools'da responsiv tekshiruv.</p>
   </div>
 </section>
@@ -647,8 +647,8 @@
   </div>
 
   <div class="lesson-jump">
-    <a href="../14-tailwind-responsive/index.html"><b>Oldingi modul</b><span>← 14-modul: Tailwind CSS bilan Adaptiv UI va Komponentlar</span></a>
-    <a href="../16-yakuniy-loyiha/index.html"><b>Keyingi modul</b><span>16-modul: Yakuniy loyiha (imtihon) →</span></a>
+    <a href="../10-tailwind-responsive/index.html"><b>Oldingi modul</b><span>← 10-modul: Tailwind CSS bilan Adaptiv UI va Komponentlar</span></a>
+    <a href="../12-yakuniy-loyiha/index.html"><b>Keyingi modul</b><span>12-modul: Yakuniy loyiha (imtihon) →</span></a>
   </div>
 </section>
 

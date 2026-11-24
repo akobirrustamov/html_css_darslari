@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>14-modul · Tailwind CSS bilan Adaptiv UI va Komponentlar</title>
+<title>10-modul · Tailwind CSS bilan Adaptiv UI va Komponentlar</title>
 <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body class="deck" data-lesson="14">
 
 <div class="deck-bar">
   <a class="home" href="../index.html">← Kurs</a>
-  <span class="title">14-modul · Tailwind CSS bilan Adaptiv UI va Komponentlar</span>
+  <span class="title">10-modul · Tailwind CSS bilan Adaptiv UI va Komponentlar</span>
   <span class="spacer"></span>
   <div class="deck-tools">
     <button class="tool" data-overview type="button" title="Slaydlar ro'yxati (O)">☰</button>
@@ -24,9 +24,9 @@
 
 <!-- ===== 1 ===== -->
 <section class="slide cover">
-  <div class="lesson-no">14-modul</div>
+  <div class="lesson-no">10-modul</div>
   <h1>Tailwind CSS bilan<br>Adaptiv (responsive) UI va Komponentlar</h1>
-  <p>13-modulda Tailwind'ning utility-first tezligini o'rgandingiz. Bugun shu bilimga uchta kuchli qatlam qo'shamiz: ekran o'lchamiga moslashuvchi prefikslar, foydalanuvchi harakatiga (hover, focus) javob beruvchi holatlar va qorong'i rejim (dark mode) — bularsiz hech qanday zamonaviy sayt to'liq sanalmaydi.</p>
+  <p>09-modulda Tailwind'ning utility-first tezligini o'rgandingiz. Bugun shu bilimga uchta kuchli qatlam qo'shamiz: ekran o'lchamiga moslashuvchi prefikslar, foydalanuvchi harakatiga (hover, focus) javob beruvchi holatlar va qorong'i rejim (dark mode) — bularsiz hech qanday zamonaviy sayt to'liq sanalmaydi.</p>
   <div class="cover-plan">
     <div><b>Reja 1</b>Responsive prefikslar — <code class="inline">sm:</code>, <code class="inline">md:</code>, <code class="inline">lg:</code>, <code class="inline">xl:</code></div>
     <div><b>Reja 2</b>State prefikslari — <code class="inline">hover:</code>, <code class="inline">focus:</code>, <code class="inline">active:</code></div>
@@ -63,8 +63,8 @@
     </div>
   </div>
   <div class="note tip">
-    <span class="note-t">11 va 13-modulning davomi</span>
-    <p>11-modulda <code class="inline">@media</code> orqali breakpoint tushunchasini, 13-modulda esa Tailwind utility-first yondashuvini o'rgangansiz. Bugun ikkalasi birlashib, bitta so'z bilan butun responsive mantiqni yozishni ko'rasiz.</p>
+    <span class="note-t">09-modulning davomi</span>
+    <p>09-modulda Tailwind utility-first yondashuvini o'rgangansiz. Bugun unga breakpoint tushunchasini qo'shib, bitta so'z bilan butun responsive mantiqni yozishni ko'rasiz.</p>
   </div>
 </section>
 
@@ -72,7 +72,7 @@
 <section class="slide">
   <span class="eyebrow">Reja 1 · Nazariya</span>
   <h2>Responsive prefikslar: <code class="inline">sm:</code> <code class="inline">md:</code> <code class="inline">lg:</code> <code class="inline">xl:</code></h2>
-  <p>11-darsda <code class="inline">@media (min-width: 768px) { ... }</code> deb yozib, ichiga kerakli stillarni qo'ygan edik. Tailwind'da bu tushuncha alohida qavs va faylsiz, to'g'ridan-to'g'ri elementning o'ziga <b>prefiks</b> sifatida yoziladi.</p>
+  <p>Sof CSS'da <code class="inline">@media (min-width: 768px) { ... }</code> deb yozib, ichiga kerakli stillar qo'yiladi. Tailwind'da bu tushuncha alohida qavs va faylsiz, to'g'ridan-to'g'ri elementning o'ziga <b>prefiks</b> sifatida yoziladi.</p>
 
   <div class="tbl-scroll">
     <table class="tbl">
@@ -93,12 +93,12 @@
 <!-- ===== 4 ===== -->
 <section class="slide">
   <span class="eyebrow">Reja 1 · Solishtirish</span>
-  <h2>11-modul: <code class="inline">@media</code> vs Tailwind: bitta prefiks</h2>
+  <h2>Sof CSS: <code class="inline">@media</code> vs Tailwind: bitta prefiks</h2>
   <p>Bir xil natijaga erishish uchun sof CSS'da kamida 3–4 qator kerak: alohida class, alohida <code class="inline">@media</code> qoidasi, alohida selector. Tailwind'da esa bitta so'z yetarli.</p>
 
   <div class="vs">
     <div class="no">
-      <div class="vs-h">11-modul — sof CSS (4 qator)</div>
+      <div class="vs-h">Sof CSS (4 qator)</div>
 <pre class="code" data-lang="css" data-label="style.css"><code>.baner { flex-direction: column; }
 
 @media (min-width: 768px) {
@@ -106,7 +106,7 @@
 }</code></pre>
     </div>
     <div class="ok">
-      <div class="vs-h">14-modul — Tailwind (bitta so'z)</div>
+      <div class="vs-h">10-modul — Tailwind (bitta so'z)</div>
 <pre class="code" data-lang="html" data-label="index.html"><code>&lt;div class="flex flex-col md:flex-row gap-4"&gt;
   &lt;div class="flex-1 bg-gray-100 p-4 rounded-lg"&gt;Chap qism&lt;/div&gt;
   &lt;div class="flex-1 bg-gray-100 p-4 rounded-lg"&gt;O'ng qism&lt;/div&gt;
@@ -180,7 +180,7 @@
 <section class="slide">
   <span class="eyebrow">Reja 2 · State prefikslari</span>
   <h2>Harakatga bog'liq stillar: <code class="inline">hover:</code> <code class="inline">focus:</code> <code class="inline">active:</code></h2>
-  <p>11-darsda <code class="inline">:hover</code> va <code class="inline">:focus</code> pseudo-klasslarini CSS'da alohida qator sifatida yozgan edik. Tailwind'da bu ham xuddi <code class="inline">md:</code> kabi prefiks orqali beriladi — farqi shuki, bu safar ekran o'lchamiga emas, <b>foydalanuvchi harakatiga</b> bog'liq.</p>
+  <p>Oddiy CSS'da <code class="inline">:hover</code> va <code class="inline">:focus</code> pseudo-klasslari alohida qator sifatida yoziladi. Tailwind'da bu ham xuddi <code class="inline">md:</code> kabi prefiks orqali beriladi — farqi shuki, bu safar ekran o'lchamiga emas, <b>foydalanuvchi harakatiga</b> bog'liq.</p>
 
 <pre class="code" data-lang="html" data-label="index.html"><code>&lt;button class="bg-blue-600 hover:bg-blue-700 active:scale-95
                text-white font-semibold px-6 py-3 rounded-lg
@@ -210,7 +210,7 @@
   </div>
   <div class="note">
     <span class="note-t">Unutmang</span>
-    <p><code class="inline">transition</code> class'ini qo'shishni unutmaslik kerak — aks holda rang o'zgarishi sakrab o'tadi. Bu 11-darsdagi <code class="inline">transition: background 0.2s</code> ning Tailwind'dagi ko'rinishi.</p>
+    <p><code class="inline">transition</code> class'ini qo'shishni unutmaslik kerak — aks holda rang o'zgarishi sakrab o'tadi. Bu oddiy CSS'dagi <code class="inline">transition: background 0.2s</code> ning Tailwind'dagi ko'rinishi.</p>
   </div>
 </section>
 
@@ -334,7 +334,7 @@
 <section class="slide">
   <span class="eyebrow">Jonli mashq</span>
   <h2>Sinab ko'ring: responsive navbar + kartochka</h2>
-  <p>Pastda haqiqiy logotip (<code class="inline">logo.png</code>) bilan to'liq responsive navbar va bitta kartochka jonli ishlaydi (Tailwind CDN orqali — 13-modulda ko'rgan usul). Kodni o'zgartirib, natijani darhol kuzating.</p>
+  <p>Pastda haqiqiy logotip (<code class="inline">logo.png</code>) bilan to'liq responsive navbar va bitta kartochka jonli ishlaydi (Tailwind CDN orqali — 09-modulda ko'rgan usul). Kodni o'zgartirib, natijani darhol kuzating.</p>
 
   <div class="live">
     <div class="live-head">
@@ -460,7 +460,7 @@
   </div>
   <div class="note tip">
     <span class="note-t">Keyingi darsga to'g'ridan-to'g'ri tayyorgarlik</span>
-    <p>15-modulda haqiqiy Figma dizaynini noldan, bosqichma-bosqich, to'liq Tailwind sahifasiga aylantirasiz — bugun o'rgangan responsive prefikslar, state va dark mode aynan o'sha loyihada ishlatiladi.</p>
+    <p>11-modulda haqiqiy Figma dizaynini noldan, bosqichma-bosqich, to'liq Tailwind sahifasiga aylantirasiz — bugun o'rgangan responsive prefikslar, state va dark mode aynan o'sha loyihada ishlatiladi.</p>
   </div>
 </section>
 
@@ -472,7 +472,7 @@
   <div class="task">
     <h4><span class="n">1</span> Tailwind CSS yordamida to'liq moslashuvchi (responsive) landing page qismini tayyorlash</h4>
     <ol>
-      <li>13-darsda yaratgan Hero-section va Card komponentlaringizni oling.</li>
+      <li>09-darsda yaratgan Hero-section va Card komponentlaringizni oling.</li>
       <li>Hero-section: mobilda matn va tugma vertikal (<code class="inline">flex-col</code>), <code class="inline">md:</code>dan boshlab kerak bo'lsa gorizontal joylashuvga o'ting; sarlavha o'lchamini <code class="inline">text-2xl md:text-4xl lg:text-5xl</code> qilib ekranga qarab o'stiring.</li>
       <li>Kartalar grid'i: mobilda 1 ustun (<code class="inline">grid-cols-1</code>), <code class="inline">sm:</code>da 2 ustun, <code class="inline">lg:</code>da 3 ustun bo'lsin.</li>
       <li>Har bir tugma va havolaga <code class="inline">hover:</code> va <code class="inline">focus:</code> holatlarini qo'shing, <code class="inline">transition</code> bilan.</li>
@@ -500,7 +500,7 @@
     <div><b>Dark Mode</b><code>dark:</code> — fon va matn rangini har doim juft holda o'zgartirib, qorong'i rejimni qo'llab-quvvatlaysiz.</div>
     <div><b>Mobil menyu — juft class</b><code>hidden md:flex</code> va <code>md:hidden</code> doim birga ishlatiladi, aks holda menyu mobilda yo'qoladi.</div>
     <div><b>Fokus — ko'rinmas qilmang</b><code>focus:outline-none</code> yolg'iz emas, har doim <code>focus:ring-*</code> bilan birga.</div>
-    <div><b>Keyingi qadam</b>15-modulda shu barcha bilim haqiqiy Figma dizaynini to'liq Tailwind sahifasiga aylantirishda ishlatiladi.</div>
+    <div><b>Keyingi qadam</b>11-modulda shu barcha bilim haqiqiy Figma dizaynini to'liq Tailwind sahifasiga aylantirishda ishlatiladi.</div>
   </div>
 </section>
 
@@ -538,8 +538,8 @@
   </div>
 
   <div class="lesson-jump">
-    <a href="../13-tailwind-kirish/index.html"><b>Oldingi modul</b><span>← 13-modul: Tailwind CSS'ga kirish va sozlash</span></a>
-    <a href="../15-figma-tailwind/index.html"><b>Keyingi modul</b><span>15-modul: Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish →</span></a>
+    <a href="../09-tailwind-kirish/index.html"><b>Oldingi modul</b><span>← 09-modul: Tailwind CSS'ga kirish va sozlash</span></a>
+    <a href="../11-figma-tailwind/index.html"><b>Keyingi modul</b><span>11-modul: Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish →</span></a>
   </div>
 </section>
 
