@@ -1,6 +1,6 @@
 # HTML, CSS & Tailwind — 0 dan Hero darajasigacha
 
-HTML, CSS va Tailwind CSS bo'yicha 12 ta moduldan iborat amaliy kurs. Dars noldan boshlanadi va Figma dizaynini Tailwind'da yig'ish hamda yakuniy loyiha bilan tugaydi.
+HTML, CSS va Tailwind CSS bo'yicha 15 ta moduldan iborat amaliy kurs. Dars noldan boshlanadi va Figma dizaynini Tailwind'da yig'ish hamda yakuniy loyiha bilan tugaydi.
 
 ## 📢 Video darslar Telegram kanalda
 
@@ -18,10 +18,13 @@ Video darslar [**@html_css_dars_att**](https://t.me/html_css_dars_att) Telegram 
 | 06 | CSS Inheritance, Object-fit va Retina Display | [06-inheritance-object-fit](06-inheritance-object-fit) |
 | 07 | CSS Display (Block, Inline, Inline-Block) | [07-css-display](07-css-display) |
 | 08 | CSS Position (Relative, Absolute, Fixed, Sticky) | [08-css-position](08-css-position) |
-| 09 | Tailwind CSS'ga kirish va sozlash | [09-tailwind-kirish](09-tailwind-kirish) |
-| 10 | Tailwind CSS bilan adaptiv UI va komponentlar | [10-tailwind-responsive](10-tailwind-responsive) |
-| 11 | Figma dizaynni Tailwind CSS'da noldan yig'ish | [11-figma-tailwind](11-figma-tailwind) |
-| 12 | Yakuniy loyiha (imtihon) | [12-yakuniy-loyiha](12-yakuniy-loyiha) |
+| 09 | Tailwind CSS'ga kirish va sozlash (CDN, VS Code IntelliSense, spacing) | [09-tailwind-kirish](09-tailwind-kirish) |
+| 10 | Tailwind CSS: matn, rang va dekor | [10-tailwind-matn-rang-dekor](10-tailwind-matn-rang-dekor) |
+| 11 | Tailwind CSS: Layout (Display, Position, Flex, Grid) | [11-tailwind-layout](11-tailwind-layout) |
+| 12 | Tailwind CSS: mobile-first responsive | [12-tailwind-responsive](12-tailwind-responsive) |
+| 13 | Tailwind CSS: animatsiya, interaktivlik va dark mode | [13-tailwind-animatsiya](13-tailwind-animatsiya) |
+| 14 | Figma dizaynni Tailwind CSS'da to'g'ri tartibda yig'ish | [14-figma-tailwind](14-figma-tailwind) |
+| 15 | Yakuniy loyiha (imtihon) | [15-yakuniy-loyiha](15-yakuniy-loyiha) |
 
 ## 🚀 Qanday foydalanish kerak
 

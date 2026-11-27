@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>11-modul · Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish</title>
+<title>14-modul · Figma dizaynni Tailwind CSS'da to'g'ri tartibda yig'ish</title>
 <link rel="stylesheet" href="../assets/css/main.css">
 </head>
 <body class="deck" data-lesson="15">
 
 <div class="deck-bar">
   <a class="home" href="../index.html">← Kurs</a>
-  <span class="title">11-modul · Figma dizaynni Tailwind CSS'da nol qiymatdan yig'ish</span>
+  <span class="title">14-modul · Figma dizaynni Tailwind CSS'da to'g'ri tartibda yig'ish</span>
   <span class="spacer"></span>
   <div class="deck-tools">
     <button class="tool" data-overview type="button" title="Slaydlar ro'yxati (O)">☰</button>
     <button class="tool" data-theme-toggle type="button" title="Mavzu">☾</button>
-    <span class="counter">1 / 18</span>
+    <span class="counter">1 / 19</span>
   </div>
 </div>
 <div class="deck-progress"></div>
@@ -24,12 +24,12 @@
 
 <!-- ===== 1 ===== -->
 <section class="slide cover">
-  <div class="lesson-no">11-modul</div>
-  <h1>Figma dizaynni Tailwind CSS'da<br>nol qiymatdan yig'ish</h1>
+  <div class="lesson-no">14-modul</div>
+  <h1>Figma dizaynni Tailwind CSS'da<br>to'g'ri tartibda yig'ish</h1>
   <p>Sizga hozir shunday vaziyat kelib tushdi deb tasavvur qiling: mijoz Figma havolasini yuboradi va aytadi — «ana shu dizaynni saytga aylantirib bering, ertaga kerak». Hech qanday tayyor kod yo'q, faqat rasmlar va o'lchamlar. Bugun siz aynan shu muammoni hal qiladigan aniq, tartibli ish jarayonini (workflow) — Figma'dan tayyor, responsive Tailwind kodigacha — bosqichma-bosqich real loyiha ustida qo'llaysiz.</p>
   <div class="cover-plan">
     <div><b>Reja 1</b>Figma bilan ishlash — o'lcham, rang va assetlarni ko'chirib olish</div>
-    <div><b>Reja 2</b>Real loyihani bosqichma-bosqich layout qilish (Navbar → Hero → Kartochkalar)</div>
+    <div><b>Reja 2</b>Sahifani to'g'ri tartibda qurish: tayyorgarlik → Navbar → Hero → Kartochkalar → Footer → tekshiruv</div>
     <div><b>Reja 3</b>Kodni optimallashtirish va toza arxitektura</div>
     <div><b>Amaliyot</b>Real dizayn-brifdan (Figma skrinshotidan) sahifani noldan Tailwind'da qurasiz</div>
   </div>
@@ -64,7 +64,7 @@
   </div>
   <div class="note tip">
     <span class="note-t">Bu — kursning eng «amaliy» darsi</span>
-    <p>Nazariya minimal — bugungi 15 daqiqaning katta qismi jonli kod yozishga sarflanadi. Bu, aslida, sizni real ish joyida kutayotgan aynan shu vazifa: 12-modulda esa sizga alohida, shaxsiy dizayn-brif beriladi va butun kursda o'rgangan hamma narsani birlashtirib, mustaqil yakuniy loyiha qurishingiz kerak bo'ladi.</p>
+    <p>Nazariya minimal — bugungi 15 daqiqaning katta qismi jonli kod yozishga sarflanadi. Bu, aslida, sizni real ish joyida kutayotgan aynan shu vazifa: 15-modulda esa sizga alohida, shaxsiy dizayn-brif beriladi va butun kursda o'rgangan hamma narsani birlashtirib, mustaqil yakuniy loyiha qurishingiz kerak bo'ladi.</p>
   </div>
 </section>
 
@@ -72,7 +72,7 @@
 <section class="slide">
   <span class="eyebrow">Reja 1 · Nega Tailwind</span>
   <h2>Bir xil dizayn, ikki xil yo'l</h2>
-  <p>09–10-modullarda Tailwind'ning utility-first tezligini o'rgandingiz. Bugun aynan shu tezlikdan foydalanib, Figma'dan olingan bitta navbar'ni sof CSS bilan emas, balki to'g'ridan-to'g'ri Tailwind class'lari bilan — alohida CSS fayl yozmasdan — qurib olamiz.</p>
+  <p>09–13-modullarda Tailwind'ning utility-first tezligini, layout, responsive va animatsiya classlarini o'rgandingiz. Bugun aynan shu tezlikdan foydalanib, Figma'dan olingan bitta navbar'ni sof CSS bilan emas, balki to'g'ridan-to'g'ri Tailwind class'lari bilan — alohida CSS fayl yozmasdan — qurib olamiz.</p>
 
   <div class="vs">
     <div class="no">
@@ -226,6 +226,45 @@
 
 <!-- ===== 8 ===== -->
 <section class="slide">
+  <span class="eyebrow">Reja 2 · To'g'ri tartib</span>
+  <h2>Sahifani qurish tartibi: yuqoridan pastga</h2>
+  <p>Eng ko'p uchraydigan xato — hamma bo'limni bir vaqtda, tartibsiz yozishga urinish. Professional dasturchilar sahifani aniq ketma-ketlikda, <b>bitta bo'limni tugatib, keyingisiga o'tib</b> quradi. Har bir qadamdan keyin brauzerda tekshiring.</p>
+
+  <div class="task">
+    <h4><span class="n">0</span> Tayyorgarlik (kod yozishdan oldin)</h4>
+    <ol>
+      <li>Papka tuzilishi: <code class="inline">index.html</code>, <code class="inline">images/</code>, <code class="inline">tailwind.css</code> (VS Code IntelliSense uchun, 09-modul).</li>
+      <li><code class="inline">&lt;head&gt;</code>: viewport meta (12-modul) + Tailwind CDN scripti. Figma'dan asset (logo, rasmlar) eksport qilib, <code class="inline">images/</code> ga joylang.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h4><span class="n">1</span> Umumiy asos</h4>
+    <ol>
+      <li><code class="inline">&lt;body&gt;</code> ga sahifa foni va asosiy matn rangini bering. Bo'limlar uchun konteyner naqshini belgilang: <code class="inline">max-w-6xl mx-auto px-6</code> (11-modul).</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h4><span class="n">2</span> Bo'limlarni tartib bilan yozing</h4>
+    <ol>
+      <li><b>Header/Navbar</b> → <b>Hero</b> → <b>Feature-kartochkalar</b> → qolgan bo'limlar (Pricing, Testimonials) → <b>Footer</b>.</li>
+      <li>Har bir bo'lim uchun: avval semantik teg (<code class="inline">header</code>, <code class="inline">section</code>, <code class="inline">footer</code>), so'ng <b>telefon</b> uchun classlar, keyin <code class="inline">md:</code>/<code class="inline">lg:</code>.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h4><span class="n">3</span> Yakuniy ishlov</h4>
+    <ol>
+      <li>Interaktivlik: <code class="inline">hover:</code>, <code class="inline">focus:</code>, <code class="inline">transition</code> (13-modul). 375 / 768 / 1280px da tekshiruv. Takroriy bloklarni tozalash.</li>
+    </ol>
+  </div>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p>Footer'ni birinchi yozish, yoki hamma bo'limni yozib bo'lgach responsive'ni "oxirida" qo'shish — ikkalasi ham ko'p vaqt oladi. Qoida: bo'lim tayyor bo'lsa, o'sha zahoti uchta kenglikda tekshiring, keyin keyingisiga o'ting.</p>
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section class="slide">
   <span class="eyebrow">Amaliy · Navbar</span>
   <h2>Amaliy: Navbar — logo, menyu, tugmalar</h2>
   <p>Tahlil: logotip chapda, menyu havolalari o'rtada/o'ngda, ikkita tugma eng o'ngda — demak konteynerga <code class="inline">flex justify-between items-center</code> kerak. Mobilda menyuni yashirib (<code class="inline">hidden</code>), <code class="inline">md:</code>dan boshlab ko'rsatamiz (<code class="inline">md:flex</code>) — o'rniga mobilda burger tugma (<code class="inline">md:hidden</code>) chiqadi.</p>
@@ -259,11 +298,11 @@
   </div>
 </section>
 
-<!-- ===== 9 ===== -->
+<!-- ===== 10 ===== -->
 <section class="slide">
   <span class="eyebrow">Amaliy · Hero</span>
   <h2>Amaliy: Hero — sarlavha, tavsif, CTA, rasm</h2>
-  <p>Tahlil: mobilda matn va rasm ustma-ust (<code class="inline">flex-col</code>), <code class="inline">md:</code>dan boshlab yonma-yon (<code class="inline">md:flex-row</code>); sarlavha o'lchami ham ekranga qarab o'sishi kerak (<code class="inline">text-3xl md:text-5xl</code>) — bu 10-modulda o'rgangan mobile-first tamoyilining Tailwind'dagi ko'rinishi.</p>
+  <p>Tahlil: mobilda matn va rasm ustma-ust (<code class="inline">flex-col</code>), <code class="inline">md:</code>dan boshlab yonma-yon (<code class="inline">md:flex-row</code>); sarlavha o'lchami ham ekranga qarab o'sishi kerak (<code class="inline">text-3xl md:text-5xl</code>) — bu 12-modulda o'rgangan mobile-first tamoyilining Tailwind'dagi ko'rinishi.</p>
 
 <pre class="code" data-lang="html" data-label="hero.html"><code>&lt;section class="max-w-6xl mx-auto px-6 py-16 flex
                 flex-col md:flex-row items-center gap-12"&gt;
@@ -297,7 +336,7 @@
   </div>
 </section>
 
-<!-- ===== 10 ===== -->
+<!-- ===== 11 ===== -->
 <section class="slide">
   <span class="eyebrow">Amaliy · Feature-kartochkalar</span>
   <h2>Amaliy: Feature bo'limi — 4 ta kartochka</h2>
@@ -324,7 +363,7 @@
   </div>
 </section>
 
-<!-- ===== 11 ===== -->
+<!-- ===== 12 ===== -->
 <section class="slide">
   <span class="eyebrow">Amaliy · Qolgan bo'limlar</span>
   <h2>Pricing, Testimonials, Footer — bir xil pattern bilan davom etadi</h2>
@@ -362,7 +401,7 @@
   </div>
 </section>
 
-<!-- ===== 12 ===== -->
+<!-- ===== 13 ===== -->
 <section class="slide">
   <span class="eyebrow">Jonli mashq</span>
   <h2>Jonli natija: to'liq sahifani sinab ko'ring</h2>
@@ -453,7 +492,7 @@
   </div>
 </section>
 
-<!-- ===== 13 ===== -->
+<!-- ===== 14 ===== -->
 <section class="slide">
   <span class="eyebrow">Reja 2 · Tekshiruv</span>
   <h2>DevTools bilan responsiv tekshiruv — 375 / 768 / 1280</h2>
@@ -473,7 +512,7 @@
   </div>
 </section>
 
-<!-- ===== 14 ===== -->
+<!-- ===== 15 ===== -->
 <section class="slide">
   <span class="eyebrow">Reja 3 · Arxitektura</span>
   <h2>Kodni optimallashtirish va toza arxitektura</h2>
@@ -503,7 +542,7 @@
   </div>
 </section>
 
-<!-- ===== 15 ===== -->
+<!-- ===== 16 ===== -->
 <section class="slide">
   <span class="eyebrow">Xatolar</span>
   <h2>Umumiy xatolar — Figma + Tailwind loyihasida</h2>
@@ -540,7 +579,7 @@
   </div>
 </section>
 
-<!-- ===== 16 ===== -->
+<!-- ===== 17 ===== -->
 <section class="slide">
   <span class="eyebrow">Best practice</span>
   <h2>Yaxshi amaliyot — qisqacha</h2>
@@ -561,12 +600,12 @@
     </div>
   </div>
   <div class="note tip">
-    <span class="note-t">Bu — 12-modulga to'g'ridan-to'g'ri tayyorgarlik</span>
+    <span class="note-t">Bu — 15-modulga to'g'ridan-to'g'ri tayyorgarlik</span>
     <p>Yakuniy loyihada sizdan aynan shu ko'nikmalar kutiladi: dizayn-brifni tahlil qilish, Tailwind bilan tez qurish va DevTools'da responsiv tekshiruv.</p>
   </div>
 </section>
 
-<!-- ===== 17 ===== -->
+<!-- ===== 18 ===== -->
 <section class="slide">
   <span class="eyebrow">Amaliy vazifa</span>
   <h2>Uyga vazifa</h2>
@@ -603,7 +642,7 @@
   </div>
 </section>
 
-<!-- ===== 18 ===== -->
+<!-- ===== 19 ===== -->
 <section class="slide">
   <span class="eyebrow">Yakun</span>
   <h2>Xulosa</h2>
@@ -647,8 +686,8 @@
   </div>
 
   <div class="lesson-jump">
-    <a href="../10-tailwind-responsive/index.html"><b>Oldingi modul</b><span>← 10-modul: Tailwind CSS bilan Adaptiv UI va Komponentlar</span></a>
-    <a href="../12-yakuniy-loyiha/index.html"><b>Keyingi modul</b><span>12-modul: Yakuniy loyiha (imtihon) →</span></a>
+    <a href="../13-tailwind-animatsiya/index.html"><b>Oldingi modul</b><span>← 13-modul: Tailwind CSS — animatsiya, interaktivlik va dark mode</span></a>
+    <a href="../15-yakuniy-loyiha/index.html"><b>Keyingi modul</b><span>15-modul: Yakuniy loyiha (imtihon) →</span></a>
   </div>
 </section>
 

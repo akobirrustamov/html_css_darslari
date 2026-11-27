@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Test: 9–12-darslar</title>
+  <title>Test: 9–14-darslar</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -82,9 +82,7 @@
       {"q": "Qaysi class to'g'ri yozilgan va ishlaydi?", "a": ["bg-blue-500", "bg-blue", "background-blue", "bg-blu-500"], "c": 0},
       {"q": "To'liq doira yoki oval shakl beradigan class qaysi?", "a": ["rounded-lg", "rounded-xl", "rounded-full", "border-2"], "c": 2},
       {"q": "justify-between classi ishlashi uchun konteynerga qaysi class kerak?", "a": ["block", "flex", "hidden", "text-center"], "c": 1},
-      {"q": "items-center qaysi CSS xususiyatiga teng?", "a": ["justify-content: center", "text-align: center", "flex-direction: column", "align-items: center"], "c": 3},
       {"q": "grid-cols-3 nima qiladi?", "a": ["Konteynerni 3 ta teng ustunga bo'ladi", "Elementni 3 ta ustunga cho'zadi", "3 ta qator yaratadi", "Ustunlar orasiga 3px bo'shliq beradi"], "c": 0},
-      {"q": "gap-4 qaysi qiymatga teng?", "a": ["gap: 4px", "gap: 8px", "gap: 16px", "gap: 40px"], "c": 2},
       {"q": "Class nomida xato (masalan, text-blu-500) yozilsa nima bo'ladi?", "a": ["Brauzer xato xabarini chiqaradi", "Xato xabari chiqmaydi, stil shunchaki qo'llanmaydi", "Sahifa umuman ochilmaydi", "Tailwind uni avtomatik tuzatadi"], "c": 1},
       {"q": "md: prefiksi qaysi ekran kengligidan boshlab ishlaydi?", "a": ["375px", "640px", "1024px", "768px"], "c": 3},
       {"q": "grid-cols-1 md:grid-cols-3 yozuvi nimani anglatadi?", "a": ["Mobilda 1 ustun, md kenglikdan boshlab 3 ustun", "Mobilda 3 ustun, katta ekranda 1 ustun", "Har doim 3 ustun", "Faqat md ekranda ko'rinadi"], "c": 0},
@@ -93,9 +91,17 @@
       {"q": "hidden md:flex berilgan menyu qanday ishlaydi?", "a": ["Har doim yashirin turadi", "Har doim ko'rinadi", "Mobilda ko'rinadi, md kenglikdan boshlab yashirinadi", "Mobilda yashirin, md kenglikdan boshlab ko'rinadi"], "c": 3},
       {"q": "Rang o'zgarishi sakrab emas, silliq bo'lishi uchun qaysi class qo'shiladi?", "a": ["transition", "shadow", "rounded", "flex"], "c": 0},
       {"q": "Figma dizaynini kodga aylantirishda birinchi qadam nima?", "a": ["Darhol Tailwind classlarini yozish", "Ranglarni tasodifiy tanlash", "Dizaynni tahlil qilish: qator/ustun, takrorlanadigan komponentlar, rang va shrift", "Faqat mobil ko'rinishni qurish"], "c": 2},
-      {"q": "Foni shaffof bo'lishi kerak bo'lgan rasm uchun qaysi format mos?", "a": ["JPG", "PNG", "TXT", "MP4"], "c": 1},
       {"q": "Responsive tekshiruv uchun darsda qaysi uchta kenglik tavsiya qilingan?", "a": ["100px, 200px, 300px", "320px, 480px, 640px", "1920px, 2560px, 3840px", "375px, 768px, 1280px"], "c": 3},
-      {"q": "Yakuniy loyihaning uchta asosiy talabi qaysi?", "a": ["Semantik HTML5, Tailwind CSS va 3 qurilmada responsive", "JavaScript, React va Node.js", "Faqat chiroyli ranglar", "SASS, Bootstrap va jQuery"], "c": 0}
+      {"q": "Yakuniy loyihaning uchta asosiy talabi qaysi?", "a": ["Semantik HTML5, Tailwind CSS va 3 qurilmada responsive", "JavaScript, React va Node.js", "Faqat chiroyli ranglar", "SASS, Bootstrap va jQuery"], "c": 0},
+      {"q": "VS Code'da Tailwind CSS IntelliSense ishlashi uchun loyiha papkasida nima bo'lishi kerak?", "a": ["Faqat index.html fayli", "Ichida @import \"tailwindcss\"; yozilgan .css fayl", "package.json va node_modules papkasi", "Kengaytmasi .tailwind bo'lgan alohida fayl"], "c": 1},
+      {"q": "Prefikssiz yozilgan class (masalan, text-sm) qaysi ekranlarda qo'llanadi?", "a": ["Faqat kompyuter ekranida", "Faqat planshetda", "Hamma ekranda: telefon uchun boshlang'ich holat", "Faqat 640px dan katta ekranda"], "c": 2},
+      {"q": "Telefonda md: ishlamayapti, sahifa kichraytirilgan kompyuterdek ko'rinadi. Nimani tekshirish kerak?", "a": ["<head> ichida viewport meta tegi borligini", "Rasmlar hajmini", "<body> ga flex berilganini", "Shrift o'lchamini"], "c": 0},
+      {"q": "absolute joylashgan element qaysi elementga nisbatan o'lchanadi?", "a": ["Har doim <body> ga", "Eng yaqin position berilgan (masalan relative) ota-elementga", "Ekranning pastki chetiga", "Eng yaqin flex konteynerga"], "c": 1},
+      {"q": "Navbar skroll paytida ekran tepasida qolishi uchun qaysi classlar kerak?", "a": ["fixed bottom-0", "relative top-0", "sticky top-0", "absolute inset-0"], "c": 2},
+      {"q": "animate-spin odatda nima uchun ishlatiladi?", "a": ["Yuklanish (loading) belgisini aylantirish uchun", "Matnni qalin qilish uchun", "Sahifani markazlash uchun", "Tugmani yashirish uchun"], "c": 0},
+      {"q": "Bosib turilgan tugma biroz kichrayishi uchun qaysi class ishlatiladi?", "a": ["hover:scale-95", "focus:scale-95", "dark:scale-95", "active:scale-95"], "c": 3},
+      {"q": "focus:outline-none yozilganda yana nimani qo'shish shart?", "a": ["hidden", "focus:ring-* kabi o'z fokus belgisi", "animate-pulse", "bg-white"], "c": 1},
+      {"q": "dark:bg-gray-900 qo'shganda matn bilan nima qilish kerak?", "a": ["Hech narsa, matn o'zi moslashadi", "Matnni hidden qilish", "Matn rangiga ham dark: variant berish, aks holda o'qilmay qoladi", "Faqat border qo'shish"], "c": 2}
     ];
 
     const app = document.getElementById("app");
@@ -138,7 +144,7 @@
 
       const top = el("div", "top");
       const clock = el("span", "", "⏱ " + TIME_PER_QUESTION + " s");
-      top.append(el("span", "", "9–12-darslar bo'yicha test"), clock, el("span", "", (index + 1) + " / " + quiz.length));
+      top.append(el("span", "", "9–14-darslar bo'yicha test"), clock, el("span", "", (index + 1) + " / " + quiz.length));
       const bar = el("div", "bar");
       const fill = el("div");
       fill.style.width = (index / quiz.length * 100) + "%";

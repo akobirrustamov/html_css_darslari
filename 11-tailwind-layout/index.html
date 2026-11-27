@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11-modul · Tailwind CSS: Layout (Display, Position, Flex, Grid)</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="deck" data-lesson="18">
+
+<div class="deck-bar">
+  <a class="home" href="../index.html">← Kurs</a>
+  <span class="title">11-modul · Tailwind CSS: Layout (Display, Position, Flex, Grid)</span>
+  <span class="spacer"></span>
+  <div class="deck-tools">
+    <button class="tool" data-overview type="button" title="Slaydlar ro'yxati (O)">☰</button>
+    <button class="tool" data-theme-toggle type="button" title="Mavzu">☾</button>
+    <span class="counter">1 / 16</span>
+  </div>
+</div>
+<div class="deck-progress"></div>
+
+<main class="deck-stage">
+
+<!-- ===== 1 ===== -->
+<section class="slide cover">
+  <div class="lesson-no">11-modul</div>
+  <h1>Tailwind CSS: Layout<br>(Display, Position, Flex, Grid)</h1>
+  <p>07 va 08-modullarda <code class="inline">display</code> va <code class="inline">position</code> ni sof CSS bilan o'rgangansiz. Bugun shu bilimni Tailwind classlariga ko'chiramiz va ikkita yangi tushuncha qo'shamiz: <b>Flexbox</b> va <b>Grid</b> — zamonaviy sahifalarning asosiy joylashtirish vositalari.</p>
+  <div class="cover-plan">
+    <div><b>Reja 1</b>Display va hidden — Tailwind'da qanday yoziladi</div>
+    <div><b>Reja 2</b>Position: <code class="inline">relative</code>, <code class="inline">absolute</code>, <code class="inline">fixed</code>, <code class="inline">sticky</code>, <code class="inline">z-*</code>, <code class="inline">overflow</code></div>
+    <div><b>Reja 3</b>Flexbox — bir yo'nalishli joylashuv</div>
+    <div><b>Reja 4</b>Grid — qator va ustunlarga bo'lingan joylashuv</div>
+    <div><b>Amaliyot</b>Sticky navbar + kartochkalar to'ri — jonli mashq va uyga vazifa</div>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="slide">
+  <span class="eyebrow">Maqsad</span>
+  <h2>Dars oxirida siz nima qila olasiz</h2>
+  <p class="big">Dars oxirida siz elementlarni ko'rsatish/yashirish, bir-biri ustiga qo'yish, qotirish, shuningdek qatorga (<b>flex</b>) va katakchalarga (<b>grid</b>) joylashtirish classlarini bilib, navbar va kartochkalar to'ri kabi real layoutlarni <b>alohida CSS yozmasdan</b> qura olasiz.</p>
+  <div class="cardset">
+    <div class="card">
+      <span class="ico">👁️</span>
+      <h4>Display</h4>
+      <p><code class="inline">block</code>, <code class="inline">inline-block</code>, <code class="inline">hidden</code> — elementning o'zini tutishi va yashirilishi.</p>
+    </div>
+    <div class="card">
+      <span class="ico">📌</span>
+      <h4>Position</h4>
+      <p><code class="inline">relative</code>, <code class="inline">absolute</code>, <code class="inline">fixed</code>, <code class="inline">sticky</code> + <code class="inline">top-*</code>, <code class="inline">z-*</code> bilan qatlamlar va qotirilgan elementlar.</p>
+    </div>
+    <div class="card">
+      <span class="ico">➡️</span>
+      <h4>Flexbox</h4>
+      <p><code class="inline">flex</code>, <code class="inline">justify-*</code>, <code class="inline">items-*</code>, <code class="inline">gap-*</code> — navbar va tugmalar qatori uchun.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🔲</span>
+      <h4>Grid</h4>
+      <p><code class="inline">grid</code>, <code class="inline">grid-cols-*</code>, <code class="inline">col-span-*</code> — kartochkalar va galereya katakchalari uchun.</p>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">Hech narsa yangi emas — faqat yozuv shakli</span>
+    <p>Display va position — siz bilgan CSS, bugun faqat classlar nomini o'rganasiz. Flex va grid esa kursda birinchi marta uchraydi, shuning uchun ularni noldan, bosqichma-bosqich tushuntiramiz.</p>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 1 · Display</span>
+  <h2>Display va yashirish: <code class="inline">block</code>, <code class="inline">inline-block</code>, <code class="inline">hidden</code></h2>
+  <p>07-modulda <code class="inline">display</code> elementning qanday "o'zini tutishini" belgilashini o'rgangansiz. Tailwind'da <code class="inline">display: ...</code> deb yozish o'rniga qiymatning o'zi class bo'ladi.</p>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Tailwind class</th><th>Sof CSS</th><th>Ma'nosi</th></tr>
+      <tr><td><code>block</code></td><td><code>display: block;</code></td><td>Yangi qatordan boshlanadi, butun kenglikni egallaydi</td></tr>
+      <tr><td><code>inline</code></td><td><code>display: inline;</code></td><td>Matn qatorida turadi, eni/bo'yi berib bo'lmaydi</td></tr>
+      <tr><td><code>inline-block</code></td><td><code>display: inline-block;</code></td><td>Qatorda turadi, lekin eni/bo'yi/paddingi ishlaydi</td></tr>
+      <tr><td><code>hidden</code></td><td><code>display: none;</code></td><td>Element sahifada umuman yo'q bo'ladi</td></tr>
+      <tr><td><code>flex</code> · <code>grid</code></td><td><code>display: flex / grid;</code></td><td>Bugungi darsning keyingi qismlari</td></tr>
+    </table>
+  </div>
+
+<pre class="code" data-lang="html" data-label="misol"><code>&lt;span class="inline-block bg-blue-100 px-3 py-1 rounded-lg"&gt;
+  Teg
+&lt;/span&gt;
+
+&lt;p class="hidden"&gt;Bu matn ko'rinmaydi&lt;/p&gt;</code></pre>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p><code class="inline">&lt;span&gt;</code> ga <code class="inline">w-32</code> yoki <code class="inline">py-4</code> berib, natija chiqmayapti deb hayron bo'lishadi. Sabab: <code class="inline">span</code> — <code class="inline">inline</code> element, unga eni va vertikal padding ta'sir qilmaydi. Yechim: <code class="inline">inline-block</code> yoki <code class="inline">block</code> qo'shing.</p>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Position</span>
+  <h2>Position: elementni joyidan chiqarish</h2>
+  <p>08-moduldagi <code class="inline">position</code> xususiyati Tailwind'da ham xuddi shu nom bilan, so'z ko'rinishida yoziladi. Joyini aniqlash uchun <code class="inline">top-*</code>, <code class="inline">right-*</code>, <code class="inline">bottom-*</code>, <code class="inline">left-*</code> va <code class="inline">inset-*</code> ishlatiladi.</p>
+
+  <div class="cols">
+    <div>
+      <table class="tbl">
+        <tr><th>Class</th><th>Ma'nosi</th></tr>
+        <tr><td><code>relative</code></td><td>Joyida turadi, ichidagi <code>absolute</code> elementlarga "mo'ljal" bo'ladi</td></tr>
+        <tr><td><code>absolute</code></td><td>Eng yaqin <code>relative</code> ota-elementga nisbatan joylashadi</td></tr>
+        <tr><td><code>fixed</code></td><td>Ekranga qotadi, skroll qilsa ham joyida qoladi</td></tr>
+        <tr><td><code>sticky</code></td><td>Skroll paytida belgilangan joyga "yopishib" qoladi</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="tbl">
+        <tr><th>Class</th><th>Natija</th></tr>
+        <tr><td><code>top-4</code> <code>right-4</code></td><td>Yuqoridan / o'ngdan 16px</td></tr>
+        <tr><td><code>top-0 left-0</code></td><td>Yuqori chap burchak</td></tr>
+        <tr><td><code>inset-0</code></td><td>To'rt tomondan 0 (butun ota-elementni qoplaydi)</td></tr>
+        <tr><td><code>z-10</code> <code>z-50</code></td><td>Qatlam tartibi (kattaroq — yuqorida)</td></tr>
+      </table>
+    </div>
+  </div>
+
+<pre class="code" data-lang="html" data-label="badge.html"><code>&lt;div class="relative bg-white rounded-xl shadow-md p-4"&gt;
+  &lt;span class="absolute top-3 right-3 bg-red-500 text-white
+               text-xs px-2 py-1 rounded-full"&gt;
+    -20%
+  &lt;/span&gt;
+  Mahsulot kartochkasi
+&lt;/div&gt;</code></pre>
+
+  <div class="note tip">
+    <span class="note-t">Oltin qoida</span>
+    <p><code class="inline">absolute</code> element doim ota-elementga nisbatan o'lchanadi. Ota-elementga <code class="inline">relative</code> bermasangiz, badge butun sahifaning burchagiga "uchib ketadi". Shuning uchun <code class="inline">absolute</code> yozgan joyingizda, ota-elementda <code class="inline">relative</code> borligini tekshiring.</p>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Position</span>
+  <h2>Sticky navbar, fixed tugma va overflow</h2>
+
+  <div class="cols">
+    <div>
+      <h3>Sticky va fixed</h3>
+<pre class="code" data-lang="html" data-label="navbar.html"><code>&lt;header class="sticky top-0 z-10 bg-white shadow-sm"&gt;
+  ...
+&lt;/header&gt;
+
+&lt;a href="#top"
+   class="fixed bottom-4 right-4 z-20 bg-blue-600
+          text-white px-4 py-2 rounded-full"&gt;
+  ↑ Tepaga
+&lt;/a&gt;</code></pre>
+      <p style="margin-top:10px"><code class="inline">sticky top-0</code> — navbar skroll paytida ekranning yuqorisida qoladi. <code class="inline">fixed bottom-4 right-4</code> — tugma o'ng pastki burchakka qotadi.</p>
+    </div>
+    <div>
+      <h3>overflow — ortiqcha qismni boshqarish</h3>
+      <table class="tbl">
+        <tr><td><code>overflow-hidden</code></td><td>Tashqariga chiqqan qismni kesadi</td></tr>
+        <tr><td><code>overflow-auto</code></td><td>Kerak bo'lsa skroll chiqaradi</td></tr>
+        <tr><td><code>overflow-x-auto</code></td><td>Faqat gorizontal skroll (keng jadval)</td></tr>
+      </table>
+<pre class="code" data-lang="html" data-label="rasm.html"><code>&lt;div class="rounded-xl overflow-hidden"&gt;
+  &lt;img src="rasm.jpg" alt=""
+       class="w-full h-48 object-cover"&gt;
+&lt;/div&gt;</code></pre>
+      <p style="margin-top:10px">Burchagi yumaloq quti ichidagi rasm burchaklardan chiqib ketmasligi uchun <code class="inline">overflow-hidden</code> shart.</p>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p><code class="inline">sticky</code> yozib, <code class="inline">top-0</code> ni unutishadi — natijada element hech qachon yopishmaydi. Navbar boshqa elementlar ostida qolib ketsa, <code class="inline">z-10</code> kabi qatlam qiymatini qo'shing.</p>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 3 · Yangi tushuncha</span>
+  <h2>Flexbox — bir yo'nalishli joylashuv</h2>
+  <p>Siz hali flexbox bo'yicha alohida dars ko'rmagansiz — shuning uchun avval tushunchani tushuntiramiz. <b>Flexbox</b> — elementlarni <b>bitta yo'nalish</b> (qator yoki ustun) bo'yicha tekislash va joylashtirish usuli: konteynerga <code class="inline">display: flex</code> berilsa, uning ichidagi barcha elementlar avtomatik bir qatorga tizilib, oralaridagi masofani va tekislanishni siz boshqarasiz. Tailwind'da bu xususiyat class nomi sifatida yoziladi: <code class="inline">display: flex</code> → <code class="inline">flex</code>, <code class="inline">justify-content: space-between</code> → <code class="inline">justify-between</code>, <code class="inline">align-items: center</code> → <code class="inline">items-center</code>.</p>
+
+<pre class="code" data-lang="html" data-label="navbar.html"><code>&lt;div class="flex justify-between items-center p-4"&gt;
+  &lt;span class="font-bold text-lg"&gt;Logo&lt;/span&gt;
+  &lt;button class="bg-blue-600 text-white px-4 py-2 rounded-lg"&gt;
+    Kirish
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Class</th><th>Sof CSS ekvivalenti</th></tr>
+      <tr><td><code>flex</code></td><td><code>display: flex;</code></td></tr>
+      <tr><td><code>justify-between</code></td><td><code>justify-content: space-between;</code></td></tr>
+      <tr><td><code>justify-center</code></td><td><code>justify-content: center;</code></td></tr>
+      <tr><td><code>items-center</code></td><td><code>align-items: center;</code></td></tr>
+      <tr><td><code>flex-col</code></td><td><code>flex-direction: column;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p><code class="inline">flex</code> classini qo'shmasdan to'g'ridan-to'g'ri <code class="inline">justify-between</code> yozishadi — <code class="inline">justify-between</code> faqat konteynerga <code class="inline">flex</code> yoki <code class="inline">grid</code> berilgan bo'lsa ishlaydi, aks holda hech narsa o'zgarmaydi.</p>
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 3 · Flexbox</span>
+  <h2>Flex: yo'nalish, oraliq va o'sish</h2>
+  <p>Flex konteyner ichidagi elementlarni boshqarish uchun yana bir nechta tayyor classlar bor. Ularni bitta navbar misolida ko'ramiz.</p>
+
+  <div class="cols">
+    <div>
+      <table class="tbl">
+        <tr><th>Class</th><th>Nima qiladi</th></tr>
+        <tr><td><code>gap-4</code></td><td>Elementlar orasiga 16px bo'shliq</td></tr>
+        <tr><td><code>flex-col</code></td><td>Elementlar yuqoridan pastga (ustun)</td></tr>
+        <tr><td><code>flex-wrap</code></td><td>Sig'masa, keyingi qatorga o'tadi</td></tr>
+        <tr><td><code>flex-1</code></td><td>Qolgan bo'sh joyni teng bo'lib egallaydi</td></tr>
+        <tr><td><code>justify-end</code></td><td>Hammasini o'ng chetga suradi</td></tr>
+        <tr><td><code>items-start</code> / <code>items-end</code></td><td>Vertikal tekislash: tepaga / pastga</td></tr>
+      </table>
+    </div>
+    <div>
+<pre class="code" data-lang="html" data-label="misol"><code>&lt;!-- markazga tekislangan blok --&gt;
+&lt;div class="flex flex-col items-center gap-4 py-12"&gt;
+  &lt;h1 class="text-3xl font-bold"&gt;Salom&lt;/h1&gt;
+  &lt;p class="text-gray-500"&gt;Tavsif&lt;/p&gt;
+  &lt;button class="bg-blue-600 text-white px-6 py-3 rounded-lg"&gt;
+    Boshlash
+  &lt;/button&gt;
+&lt;/div&gt;
+
+&lt;!-- ikkita teng qism --&gt;
+&lt;div class="flex gap-4"&gt;
+  &lt;div class="flex-1 bg-gray-100 p-4"&gt;Chap&lt;/div&gt;
+  &lt;div class="flex-1 bg-gray-100 p-4"&gt;O'ng&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Eslab qoling: ikki "o'q"</span>
+    <p>Flexda ikki yo'nalish bor: <b>asosiy</b> (qator bo'ylab) va <b>ko'ndalang</b>. <code class="inline">justify-*</code> asosiy yo'nalish bo'yicha, <code class="inline">items-*</code> esa ko'ndalang yo'nalish bo'yicha tekislaydi. <code class="inline">flex-col</code> yozsangiz, asosiy yo'nalish vertikalga aylanadi va ikkalasi o'rin almashadi.</p>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 4 · Yangi tushuncha</span>
+  <h2>Grid — qator va ustunlarga bo'lingan joylashuv</h2>
+  <p><b>Grid</b> — flexbox'dan farqli o'laroq, elementlarni bir vaqtning o'zida <b>qator ham, ustun ham</b> bo'yicha, ikki o'lchamli katakchalar (jadval) shaklida joylashtirish usuli — masalan mahsulot kartochkalarini teng ustunlarga bo'lib chiqish uchun juda qulay. Konteynerga <code class="inline">display: grid</code> berilib, ustunlar soni <code class="inline">grid-template-columns</code> orqali belgilanadi.</p>
+
+<pre class="code" data-lang="html" data-label="grid.html"><code>&lt;div class="grid grid-cols-3 gap-4"&gt;
+  &lt;div class="col-span-2 bg-gray-100 p-4 rounded-lg"&gt;Keng ustun&lt;/div&gt;
+  &lt;div class="bg-gray-100 p-4 rounded-lg"&gt;Tor ustun&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Class</th><th>Sof CSS ekvivalenti</th></tr>
+      <tr><td><code>grid</code></td><td><code>display: grid;</code></td></tr>
+      <tr><td><code>grid-cols-3</code></td><td><code>grid-template-columns: repeat(3, 1fr);</code></td></tr>
+      <tr><td><code>col-span-2</code></td><td><code>grid-column: span 2;</code></td></tr>
+      <tr><td><code>gap-4</code></td><td><code>gap: 16px;</code></td></tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="note-t">1fr nima?</span>
+    <p><code class="inline">1fr</code> — "bo'sh joyning bir ulushi" degani. <code class="inline">grid-cols-3</code> bo'sh joyni 3 ta teng ulushga bo'ladi: har bir ustun bir xil keng. <code class="inline">col-span-2</code> esa bitta elementning ikkita ustunni egallashini bildiradi.</p>
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 4 · Qaror</span>
+  <h2>Flex yoki Grid — qaysi birini tanlash?</h2>
+  <div class="vs">
+    <div class="no">
+      <div class="vs-h">Flexbox — bir yo'nalish (1D)</div>
+      <p>Navbar, tugmalar qatori, elementni markazga tekislash — barchasi <b>bitta chiziq</b> bo'ylab joylashadi. Ishlatiladigan class: <code class="inline">flex</code>.</p>
+    </div>
+    <div class="ok">
+      <div class="vs-h">Grid — qator + ustun (2D)</div>
+      <p>Mahsulot kartochkalari, galereya, sahifa layout'i — elementlar <b>ikki o'lchamli</b> katakchalarga teng bo'lib joylashadi. Ishlatiladigan class: <code class="inline">grid</code>.</p>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">Amaliy qoida</span>
+    <p>Sodda savol: "Elementlar bitta qatordami yoki ustundami?" — <b>flex</b>. "Katakchalar to'ri kerakmi?" — <b>grid</b>. Ikkalasini birga ishlatish ham odatiy: sahifa to'ri <code class="inline">grid</code> bilan, har bir kartochka ichidagi tugmalar qatori esa <code class="inline">flex</code> bilan.</p>
+  </div>
+  <div class="note">
+    <span class="note-t">Hech narsa yangi emas — faqat yozuv shakli</span>
+    <p>Keyinchalik sof CSS'da <code class="inline">display: flex</code> yoki <code class="inline">display: grid</code> ni chuqur o'rgansangiz, bu slaydlar sizga faqat Tailwind'dagi <b>class nomlarini</b> ko'rsatgan bo'ladi, mantiq bir xil qoladi.</p>
+  </div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section class="slide">
+  <span class="eyebrow">Sahifa skeleti</span>
+  <h2>Sahifani markazlash: <code class="inline">max-w-*</code> + <code class="inline">mx-auto</code> + <code class="inline">px-*</code></h2>
+  <p>Katta ekranda matn va kartochkalar butun kenglikka cho'zilib ketmasligi kerak. Real saytlarda har bir bo'lim shunday "konteyner" ichiga olinadi — 14-moduldagi Figma sahifamizda ham aynan shu naqshni ishlatamiz.</p>
+
+<pre class="code" data-lang="html" data-label="bo'lim.html"><code>&lt;section class="py-16"&gt;
+  &lt;div class="max-w-6xl mx-auto px-6"&gt;
+    &lt;h2 class="text-2xl font-bold text-center mb-8"&gt;Sarlavha&lt;/h2&gt;
+
+    &lt;div class="grid grid-cols-3 gap-6"&gt;
+      &lt;div class="bg-white p-6 rounded-xl shadow-md"&gt;1&lt;/div&gt;
+      &lt;div class="bg-white p-6 rounded-xl shadow-md"&gt;2&lt;/div&gt;
+      &lt;div class="bg-white p-6 rounded-xl shadow-md"&gt;3&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+
+  <div class="cardset">
+    <div class="card">
+      <h4><code class="inline">py-16</code></h4>
+      <p>Bo'lim tepasi va pastiga bo'shliq.</p>
+    </div>
+    <div class="card">
+      <h4><code class="inline">max-w-6xl mx-auto</code></h4>
+      <p>Eni ko'pi bilan 1152px va o'rtada turadi.</p>
+    </div>
+    <div class="card">
+      <h4><code class="inline">px-6</code></h4>
+      <p>Mobilda chetlardan 24px bo'shliq — matn ekran chetiga yopishmaydi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section class="slide">
+  <span class="eyebrow">Amaliyot · Jonli mashq</span>
+  <h2>Jonli mashq: sticky navbar + kartochkalar to'ri</h2>
+  <p>Bugun o'rgangan hamma narsa bitta sahifada: <code class="inline">sticky</code> navbar (<code class="inline">flex</code>), <code class="inline">grid</code> to'ri, kartochkadagi <code class="inline">absolute</code> badge va o'ng pastdagi <code class="inline">fixed</code> tugma. Natija oynasini pastga skroll qilib ko'ring.</p>
+
+  <div class="live">
+    <div class="live-head">
+      <span class="dot"></span> layout.html
+      <span class="sp"></span>
+      <button class="live-reset" type="button">↺ Qayta</button>
+    </div>
+    <div class="live-body">
+      <div class="live-editor">
+<textarea spellcheck="false">
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50">
+
+<header class="sticky top-0 z-10 bg-white shadow-sm">
+  <div class="max-w-3xl mx-auto flex items-center justify-between px-4 py-3">
+    <span class="font-bold text-lg">Logo</span>
+    <nav class="flex gap-4 text-sm text-gray-600">
+      <a href="#">Bosh sahifa</a>
+      <a href="#">Narxlar</a>
+      <a href="#">Aloqa</a>
+    </nav>
+    <button class="bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Kirish</button>
+  </div>
+</header>
+
+<main class="max-w-3xl mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold text-gray-900 mb-6">Mahsulotlar</h1>
+
+  <div class="grid grid-cols-2 gap-4">
+
+    <div class="relative bg-white rounded-xl shadow-md p-4 h-40">
+      <span class="absolute top-3 right-3 bg-red-500 text-white text-xs px-2 py-1 rounded-full">-20%</span>
+      <p class="font-semibold text-gray-800">Krossovka</p>
+      <p class="text-sm text-gray-500">249 000 so'm</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-4 h-40">
+      <p class="font-semibold text-gray-800">Ryukzak</p>
+      <p class="text-sm text-gray-500">189 000 so'm</p>
+    </div>
+
+    <div class="col-span-2 bg-white rounded-xl shadow-md p-4 h-40">
+      <p class="font-semibold text-gray-800">Keng kartochka (col-span-2)</p>
+      <p class="text-sm text-gray-500">Ikkala ustunni egallaydi</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-4 h-40">
+      <p class="font-semibold text-gray-800">Kepka</p>
+      <p class="text-sm text-gray-500">99 000 so'm</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md p-4 h-40">
+      <p class="font-semibold text-gray-800">Soat</p>
+      <p class="text-sm text-gray-500">399 000 so'm</p>
+    </div>
+
+  </div>
+</main>
+
+<a href="#" class="fixed bottom-4 right-4 bg-blue-600 text-white px-4 py-2 rounded-full shadow-lg text-sm font-semibold">↑ Tepaga</a>
+
+</body>
+</html>
+</textarea>
+      </div>
+      <div class="live-preview"><iframe title="Natija"></iframe></div>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Sinab ko'ring</span>
+    <p><code class="inline">grid-cols-2</code>ni <code class="inline">grid-cols-3</code>ga o'zgartiring va <code class="inline">col-span-2</code> o'zgarishini kuzating. Navbar'dagi <code class="inline">justify-between</code>ni <code class="inline">justify-center</code>ga almashtiring. Badge'dagi <code class="inline">top-3 right-3</code>ni <code class="inline">bottom-3 left-3</code>ga o'zgartiring.</p>
+  </div>
+</section>
+
+<!-- ===== 12 ===== -->
+<section class="slide">
+  <span class="eyebrow">Xatolar</span>
+  <h2>Layoutdagi eng ko'p uchraydigan xatolar</h2>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th style="width:26%">Xato</th><th style="width:37%">Nima bo'ladi</th><th>Yechim</th></tr>
+      <tr>
+        <td><b><code>flex</code>/<code>grid</code> classini unutish</b></td>
+        <td><code>justify-between</code> yoki <code>col-span-2</code> yozilgan, lekin konteynerda hech narsa o'zgarmagan</td>
+        <td>Bu classlar faqat konteynerga <code>flex</code> yoki <code>grid</code> berilgan bo'lsa ishlaydi — avval shuni tekshiring</td>
+      </tr>
+      <tr>
+        <td><b><code>absolute</code> yozib, ota-elementga <code>relative</code> bermaslik</b></td>
+        <td>Badge sahifaning boshqa burchagiga "uchib ketadi"</td>
+        <td>Ota-elementga <code>relative</code> qo'shing</td>
+      </tr>
+      <tr>
+        <td><b><code>sticky</code> yozib, <code>top-0</code> ni unutish</b></td>
+        <td>Navbar skroll paytida yopishmaydi</td>
+        <td><code>sticky top-0</code> juftligini birga yozing</td>
+      </tr>
+      <tr>
+        <td><b><code>gap</code> ni oddiy blokda ishlatish</b></td>
+        <td>Elementlar orasida bo'shliq paydo bo'lmaydi</td>
+        <td><code>gap-*</code> faqat <code>flex</code>/<code>grid</code> ichida ishlaydi; oddiy blokda <code>space-y-*</code> yoki <code>mt-*</code> ishlating</td>
+      </tr>
+      <tr>
+        <td><b><code>span</code> ga eni berish</b></td>
+        <td><code>w-32</code> berilgan, lekin o'zgarmaydi</td>
+        <td><code>inline-block</code> yoki <code>block</code> qo'shing</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="note bad">
+    <span class="note-t">Eng muhim maslahat</span>
+    <p>Layout ishlamasa, DevTools'da (F12) konteyner elementini tanlang: <code class="inline">display: flex</code> yoki <code class="inline">display: grid</code> yozuvi bor-yo'qligini ko'ring. Ko'p hollarda muammo shu.</p>
+  </div>
+</section>
+
+<!-- ===== 13 ===== -->
+<section class="slide">
+  <span class="eyebrow">Best practice</span>
+  <h2>Yaxshi amaliyot — qisqacha</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Avval savol bering: bitta qator/ustun bo'lsa — <code class="inline">flex</code>, katakchalar to'ri bo'lsa — <code class="inline">grid</code>.</li>
+        <li>Elementlar orasidagi masofaga <code class="inline">gap-*</code> ishlating — har bir elementga alohida margin bermang.</li>
+        <li>Classlarni mantiqiy tartibda yozing: layout (<code class="inline">flex</code>/<code class="inline">grid</code>) → spacing → rang → border/shadow.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><code class="inline">absolute</code> ishlatsangiz, ota-elementda <code class="inline">relative</code> borligini tekshiring.</li>
+        <li><code class="inline">z-*</code> qiymatlarini kam va tushunarli ushlang: <code class="inline">z-10</code> (navbar), <code class="inline">z-50</code> (modal).</li>
+        <li>Bo'lim ichini <code class="inline">max-w-* mx-auto px-*</code> bilan markazlang — matn butun ekranga cho'zilmasin.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">Keyingi qadam</span>
+    <p>12-modulda shu layoutni telefon, planshet va kompyuter ekraniga moslashni — <b>mobile-first</b> responsive dizaynni o'rganamiz: bugungi <code class="inline">grid-cols-2</code> mobilda <code class="inline">grid-cols-1</code> bo'lib, katta ekranda ustunlar soni oshib boradi.</p>
+  </div>
+</section>
+
+<!-- ===== 14 ===== -->
+<section class="slide">
+  <span class="eyebrow">Amaliy vazifa</span>
+  <h2>Uyga vazifa: navbar, hero va kartochkalar to'ri</h2>
+  <p>Yangi HTML fayl oching, <code class="inline">&lt;head&gt;</code> ichiga Tailwind CDN scriptini qo'ying. 10-moduldagi kartochka dizaynini qayta ishlating.</p>
+
+  <div class="task">
+    <h4><span class="n">1</span> Navbar</h4>
+    <ol>
+      <li>Logo (matn), 3 ta havola va bitta tugmadan iborat navbar yasang: <code class="inline">flex items-center justify-between</code>.</li>
+      <li>Navbar'ni <code class="inline">sticky top-0 z-10</code> bilan yuqoriga yopishtiring, fon va soya bering.</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <h4><span class="n">2</span> Hero-section</h4>
+    <ol>
+      <li><code class="inline">flex flex-col items-center py-16 text-center</code> bilan sarlavha, tavsif va tugmani markazlang.</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <h4><span class="n">3</span> Kartochkalar to'ri</h4>
+    <ol>
+      <li>6 ta mahsulot kartochkasini <code class="inline">grid grid-cols-3 gap-6</code> ichiga joylashtiring; butun bo'limni <code class="inline">max-w-6xl mx-auto px-6</code> ichiga oling.</li>
+      <li>Kamida bitta kartochkada <code class="inline">relative</code> + <code class="inline">absolute</code> badge ("Yangi" yoki "-20%") bo'lsin.</li>
+      <li>Sahifaning o'ng pastida <code class="inline">fixed</code> "↑ Tepaga" tugmasini qo'shing.</li>
+    </ol>
+    <div class="crit">
+      <b>Baholash mezoni:</b> alohida CSS yozilmagan · navbar <code class="inline">flex</code> + <code class="inline">sticky</code> · hero markazlashgan · 6 ta kartochka <code class="inline">grid</code> orqali teng ustunlarda · badge ota-elementga <code class="inline">relative</code> orqali bog'langan · <code class="inline">fixed</code> tugma ishlaydi · bo'lim <code class="inline">max-w-* mx-auto</code> bilan markazlangan.
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-t">Demo qilib ko'ring</span>
+    <p>Brauzer oynasini skroll qiling: navbar tepada qolishi va "Tepaga" tugmasi o'z joyida turishi kerak.</p>
+  </div>
+</section>
+
+<!-- ===== 15 ===== -->
+<section class="slide">
+  <span class="eyebrow">Tezkor qo'llanma</span>
+  <h2>Layout classlari bir joyda</h2>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Maqsad</th><th>Classlar</th></tr>
+      <tr><td>Display</td><td><code>block</code> <code>inline</code> <code>inline-block</code> <code>hidden</code> <code>flex</code> <code>grid</code></td></tr>
+      <tr><td>Position</td><td><code>relative</code> <code>absolute</code> <code>fixed</code> <code>sticky</code></td></tr>
+      <tr><td>Joy va qatlam</td><td><code>top-0</code> <code>right-4</code> <code>bottom-4</code> <code>left-0</code> <code>inset-0</code> <code>z-10</code></td></tr>
+      <tr><td>Overflow</td><td><code>overflow-hidden</code> <code>overflow-auto</code> <code>overflow-x-auto</code></td></tr>
+      <tr><td>Flex</td><td><code>flex</code> <code>flex-col</code> <code>flex-wrap</code> <code>flex-1</code> <code>justify-between</code> <code>justify-center</code> <code>items-center</code> <code>gap-4</code></td></tr>
+      <tr><td>Grid</td><td><code>grid</code> <code>grid-cols-2</code> <code>grid-cols-3</code> <code>col-span-2</code> <code>gap-6</code></td></tr>
+      <tr><td>Konteyner</td><td><code>max-w-6xl</code> <code>mx-auto</code> <code>px-6</code></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 16 ===== -->
+<section class="slide">
+  <span class="eyebrow">Yakun</span>
+  <h2>Xulosa va o'z-o'zini tekshirish</h2>
+
+  <div class="recap">
+    <div><b>Display</b><code class="inline">block</code>, <code class="inline">inline-block</code>, <code class="inline">hidden</code> — sof CSS'dagi <code class="inline">display</code> qiymatlarining class shakli.</div>
+    <div><b>Position</b><code class="inline">relative</code> + <code class="inline">absolute</code> juftligi, <code class="inline">sticky top-0</code> navbar, <code class="inline">fixed</code> qotirilgan tugma.</div>
+    <div><b>z-* va overflow</b>Qatlam tartibi va ortiqcha qismni kesish yoki skrollga aylantirish.</div>
+    <div><b>Flex — bir yo'nalish</b><code class="inline">flex</code>, <code class="inline">justify-between</code>, <code class="inline">items-center</code>, <code class="inline">gap-4</code>.</div>
+    <div><b>Grid — qator va ustun</b><code class="inline">grid</code>, <code class="inline">grid-cols-3</code>, <code class="inline">col-span-2</code>, <code class="inline">gap-6</code>.</div>
+    <div><b>Sahifa skeleti</b><code class="inline">max-w-6xl mx-auto px-6</code> — bo'limni markazlash naqshi.</div>
+  </div>
+
+  <h3 style="margin-top:30px">Savol-javob</h3>
+  <div class="quiz">
+    <div class="q">
+      <p>1. Konteynerga <code class="inline">flex</code> yozmasdan, faqat <code class="inline">justify-between</code> yozilsa nima bo'ladi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Hech narsa o'zgarmaydi. <code>justify-between</code> (va shunga o'xshash boshqa flex/grid utility'lar) faqat konteynerga <code>display: flex</code> yoki <code>display: grid</code> berilgan bo'lsa ishlaydi.</div>
+    </div>
+    <div class="q">
+      <p>2. <code class="inline">absolute</code> element nimaga nisbatan joylashadi va nega <code class="inline">relative</code> kerak?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Eng yaqin <code>position</code> berilgan ota-elementga nisbatan. Ota-elementga <code>relative</code> berilmasa, element butun sahifaga (yoki boshqa uzoq ota-elementga) nisbatan joylashib, noto'g'ri joyga tushadi.</div>
+    </div>
+    <div class="q">
+      <p>3. Flex yoki grid — navbar uchun qaysi biri, kartochkalar to'ri uchun-chi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Navbar — bitta qator, shuning uchun <code>flex</code>. Kartochkalar to'ri — qator va ustundan iborat ikki o'lchamli joylashuv, shuning uchun <code>grid</code>.</div>
+    </div>
+    <div class="q">
+      <p>4. <code class="inline">sticky</code> navbar skroll paytida yopishmayapti. Birinchi navbatda nimani tekshirasiz?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans"><code>top-0</code> (yoki boshqa <code>top-*</code>) yozilganmi — usiz <code>sticky</code> qayerga yopishishini bilmaydi. Keyin boshqa elementlar ostida qolmayotganini ko'rish uchun <code>z-10</code> qo'shing.</div>
+    </div>
+    <div class="q">
+      <p>5. <code class="inline">mx-auto</code> qachon elementni markazlaydi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Element blok ko'rinishida bo'lib, unga aniq kenglik (<code>w-*</code> yoki <code>max-w-*</code>) berilganda. Chap va o'ng margin <code>auto</code> bo'lib, qolgan bo'sh joy ikki tomonga teng bo'linadi.</div>
+    </div>
+  </div>
+
+  <div class="lesson-jump">
+    <a href="../10-tailwind-matn-rang-dekor/index.html"><b>Oldingi modul</b><span>← 10-modul: Tailwind CSS — matn, rang va dekor</span></a>
+    <a href="../12-tailwind-responsive/index.html"><b>Keyingi modul</b><span>12-modul: Tailwind CSS — mobile-first responsive →</span></a>
+  </div>
+</section>
+
+</main>
+
+<div class="deck-nav">
+  <button data-prev type="button" title="Oldingi (←)">‹</button>
+  <span class="hint">← → varaqlash · <kbd>O</kbd> ro'yxat · <kbd>F</kbd> to'liq ekran</span>
+  <button data-next type="button" title="Keyingi (→)">›</button>
+</div>
+
+<div class="deck-overview"><h3>Slaydlar ro'yxati</h3><div class="ov-grid"></div></div>
+
+<script src="../assets/js/deck.js"></script>
+</body>
+</html>

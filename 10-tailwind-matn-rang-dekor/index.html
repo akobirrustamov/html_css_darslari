@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-modul · Tailwind CSS: matn, rang va dekor</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="deck" data-lesson="17">
+
+<div class="deck-bar">
+  <a class="home" href="../index.html">← Kurs</a>
+  <span class="title">10-modul · Tailwind CSS: matn, rang va dekor</span>
+  <span class="spacer"></span>
+  <div class="deck-tools">
+    <button class="tool" data-overview type="button" title="Slaydlar ro'yxati (O)">☰</button>
+    <button class="tool" data-theme-toggle type="button" title="Mavzu">☾</button>
+    <span class="counter">1 / 15</span>
+  </div>
+</div>
+<div class="deck-progress"></div>
+
+<main class="deck-stage">
+
+<!-- ===== 1 ===== -->
+<section class="slide cover">
+  <div class="lesson-no">10-modul</div>
+  <h1>Tailwind CSS:<br>matn, rang va dekor</h1>
+  <p>09-modulda Tailwind'ni ulab, spacing bilan birinchi qadamlarni qo'ydingiz. Bugun sahifaga "yuz" beramiz: matnni stillaymiz, ranglar bilan ishlaymiz, o'lcham beramiz, fon, chegara va soya qo'shamiz. Dars oxirida birinchi to'liq mahsulot kartochkangiz tayyor bo'ladi.</p>
+  <div class="cover-plan">
+    <div><b>Reja 1</b>Matn (typography): o'lcham, qalinlik, tekislash, qator balandligi</div>
+    <div><b>Reja 2</b>Ranglar tizimi: matn, fon va shaffoflik</div>
+    <div><b>Reja 3</b>O'lchamlar: <code class="inline">w-*</code>, <code class="inline">h-*</code>, <code class="inline">max-w-*</code></div>
+    <div><b>Reja 4</b>Fon, gradient, border (chegara) va shadow (soya)</div>
+    <div><b>Amaliyot</b>Mahsulot kartochkasi — jonli mashq va uyga vazifa</div>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="slide">
+  <span class="eyebrow">Maqsad</span>
+  <h2>Dars oxirida siz nima qila olasiz</h2>
+  <p class="big">Dars oxirida siz Tailwind classlari yordamida istalgan matn blokini stillay olasiz, tayyor palitradan rang tanlaysiz, elementga o'lcham, fon, chegara va soya berib, <b>alohida CSS fayl yozmasdan</b> chiroyli kartochka yasay olasiz.</p>
+  <div class="cardset">
+    <div class="card">
+      <span class="ico">🔤</span>
+      <h4>Matn</h4>
+      <p><code class="inline">text-xl</code>, <code class="inline">font-bold</code>, <code class="inline">text-center</code>, <code class="inline">leading-relaxed</code> — sarlavha va paragrafni bir necha so'z bilan stillaysiz.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🎨</span>
+      <h4>Ranglar</h4>
+      <p><code class="inline">bg-blue-500</code>, <code class="inline">text-gray-600</code>, <code class="inline">bg-black/50</code> — tayyor palitra va shaffoflik.</p>
+    </div>
+    <div class="card">
+      <span class="ico">📏</span>
+      <h4>O'lchamlar</h4>
+      <p><code class="inline">w-full</code>, <code class="inline">h-32</code>, <code class="inline">max-w-sm</code> bilan eni, bo'yi va maksimal kengligini boshqarasiz.</p>
+    </div>
+    <div class="card">
+      <span class="ico">✨</span>
+      <h4>Dekor</h4>
+      <p>Fon rasmi, gradient, <code class="inline">border</code>, <code class="inline">rounded-xl</code> va <code class="inline">shadow-md</code> bilan elementni "jonlantirasiz".</p>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">09-modulning davomi</span>
+    <p>Spacing (<code class="inline">p-*</code>, <code class="inline">m-*</code>) bilimingiz bugun ham kerak bo'ladi: har bir kartochka padding'siz chiroyli ko'rinmaydi. VS Code'da IntelliSense yoqilganini tekshirib oling.</p>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 1 · Matn</span>
+  <h2>Typography: o'lcham, qalinlik va tekislash</h2>
+  <p>Shrift o'lchami, qalinligi va tekislanishi ham xuddi spacing kabi — oldindan belgilangan skala orqali beriladi. 05-moduldagi <code class="inline">font-size</code>, <code class="inline">font-weight</code> va <code class="inline">text-align</code> ning qisqa yozuvi.</p>
+
+  <div class="cols">
+    <div>
+      <h3>Shrift o'lchami</h3>
+      <table class="tbl">
+        <tr><th>Class</th><th>Natija</th></tr>
+        <tr><td><code>text-xs</code></td><td>0.75rem (12px)</td></tr>
+        <tr><td><code>text-sm</code></td><td>0.875rem (14px)</td></tr>
+        <tr><td><code>text-base</code></td><td>1rem (16px) — standart</td></tr>
+        <tr><td><code>text-lg</code></td><td>1.125rem (18px)</td></tr>
+        <tr><td><code>text-xl</code></td><td>1.25rem (20px)</td></tr>
+        <tr><td><code>text-2xl</code></td><td>1.5rem (24px)</td></tr>
+        <tr><td><code>text-4xl</code></td><td>2.25rem (36px)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Qalinlik va tekislash</h3>
+      <table class="tbl">
+        <tr><td><code>font-normal</code></td><td>Oddiy (400)</td></tr>
+        <tr><td><code>font-medium</code></td><td>O'rtacha (500)</td></tr>
+        <tr><td><code>font-semibold</code></td><td>Yarim qalin (600)</td></tr>
+        <tr><td><code>font-bold</code></td><td>Qalin (700)</td></tr>
+        <tr><td><code>text-left</code> / <code>text-center</code> / <code>text-right</code></td><td>Matn tekislanishi</td></tr>
+      </table>
+    </div>
+  </div>
+
+<pre class="code" data-lang="html" data-label="misol"><code>&lt;h2 class="text-2xl font-bold text-center"&gt;Sarlavha&lt;/h2&gt;
+&lt;p class="text-sm font-medium"&gt;Yordamchi matn&lt;/p&gt;</code></pre>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p><code class="inline">text-center</code> faqat <b>matn tekislanishini</b> o'zgartiradi, elementning o'zini sahifa o'rtasiga qo'ymaydi. Tailwind'da <code class="inline">text-</code> prefiksi uchta turli ish qiladi: o'lcham (<code class="inline">text-xl</code>), tekislash (<code class="inline">text-center</code>) va rang (<code class="inline">text-gray-500</code>) — IntelliSense ro'yxati ularni ajratib ko'rsatadi.</p>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 1 · Matn</span>
+  <h2>Qator balandligi, harflar oralig'i va uzun matn</h2>
+  <p>Katta matn bloklarini o'qishga qulay qilish uchun yana bir nechta kichik, lekin foydali utility bor.</p>
+
+  <div class="cols">
+    <div>
+      <table class="tbl">
+        <tr><td><code>leading-tight</code></td><td>Qatorlar zich (sarlavha uchun)</td></tr>
+        <tr><td><code>leading-normal</code></td><td>Standart qator balandligi</td></tr>
+        <tr><td><code>leading-relaxed</code></td><td>Keng qator oralig'i (paragraf uchun)</td></tr>
+        <tr><td><code>tracking-wide</code></td><td>Harflar orasi kengroq</td></tr>
+        <tr><td><code>uppercase</code></td><td>BARCHA HARFLAR KATTA</td></tr>
+        <tr><td><code>underline</code> / <code>italic</code></td><td>Tagiga chizilgan / yotiq</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="tbl">
+        <tr><td><code>truncate</code></td><td>Sig'magan matn bir qatorda <code>...</code> bilan kesiladi</td></tr>
+        <tr><td><code>line-clamp-2</code></td><td>Matn ko'pi bilan 2 qator, qolgani <code>...</code></td></tr>
+      </table>
+    </div>
+  </div>
+
+<pre class="code" data-lang="html" data-label="misol"><code>&lt;h1 class="text-4xl font-bold leading-tight"&gt;
+  Katta sarlavha ikki qatorga tushsa ham zich ko'rinadi
+&lt;/h1&gt;
+
+&lt;p class="text-gray-600 leading-relaxed"&gt;
+  Uzun paragraf — qatorlar orasi kengroq, o'qish qulay.
+&lt;/p&gt;
+
+&lt;p class="line-clamp-2"&gt;
+  Juda uzun tavsif... faqat ikki qator ko'rinadi, davomi "..." bilan kesiladi.
+&lt;/p&gt;</code></pre>
+
+  <div class="note tip">
+    <span class="note-t">Qaysi birini qachon ishlatish</span>
+    <p>Sarlavhaga <code class="inline">leading-tight</code>, uzun paragrafga <code class="inline">leading-relaxed</code> — bu oddiy qoida ko'pchilik sahifani sezilarli o'qishli qiladi. <code class="inline">line-clamp-*</code> mahsulot kartochkalarida tavsif balandligini bir xil ushlab turish uchun juda qulay.</p>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Ranglar</span>
+  <h2>Ranglar tizimi — tayyor palitradan foydalanish</h2>
+  <p>Har bir rang <code class="inline">{rang}-{ottenka}</code> ko'rinishida yoziladi: ottenka <code class="inline">50</code> (eng ochiq) dan <code class="inline">950</code> (eng to'q) gacha. Odatda <code class="inline">500</code> — o'sha rangning "asosiy" varianti. Oldida qaysi xususiyatga berilayotgani turadi: <code class="inline">text-</code> (matn), <code class="inline">bg-</code> (fon), <code class="inline">border-</code> (chegara).</p>
+
+  <div class="cols">
+    <div>
+<pre class="code" data-lang="html" data-label="misol"><code>&lt;div class="bg-blue-500 text-white p-4"&gt;
+  Tugma
+&lt;/div&gt;
+&lt;p class="text-red-600"&gt;Xatolik xabari&lt;/p&gt;
+&lt;div class="border border-gray-300"&gt;...&lt;/div&gt;</code></pre>
+      <table class="tbl">
+        <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#eff6ff;border:1px solid #d1d5db;vertical-align:-2px"></span> <code>blue-50</code></td><td>Juda ochiq — fon uchun</td></tr>
+        <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#93c5fd;vertical-align:-2px"></span> <code>blue-300</code></td><td>O'rtacha ochiq</td></tr>
+        <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#3b82f6;vertical-align:-2px"></span> <code>blue-500</code></td><td>Asosiy rang — tugma, havola</td></tr>
+        <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#1d4ed8;vertical-align:-2px"></span> <code>blue-700</code></td><td>To'qroq — kerak bo'lsa pressed holat</td></tr>
+        <tr><td><span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:#1e3a8a;vertical-align:-2px"></span> <code>blue-900</code></td><td>Juda to'q — matn uchun</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="note tip">
+        <span class="note-t">Nega bu tasodifiy HEX kodlardan yaxshiroq</span>
+        <p>Loyihada bitta dizayner <code class="inline">#3B82F6</code>, boshqasi <code class="inline">#3A80F5</code> ishlatsa — ko'zga bilinmas, lekin natijada rang mos kelmay qoladi. Tayyor palitra bilan butun jamoa bir xil <code class="inline">blue-500</code>ni ishlatadi — natija har doim <b>konsistent</b>.</p>
+      </div>
+      <div class="note warn" style="margin-top:14px">
+        <span class="note-t">Talabalar ko'p adashadigan joy</span>
+        <p><code class="inline">text-blue</code> yoki <code class="inline">bg-blue</code> kabi ottenka raqamisiz yozishadi — bunday class ishlamaydi, chunki Tailwind'da ottenka (masalan <code class="inline">-500</code>) majburiy qism. Faqat <code class="inline">white</code>, <code class="inline">black</code> va <code class="inline">transparent</code> ottenkasiz yoziladi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Ranglar</span>
+  <h2>Qaysi rang qayerda: matn, fon va shaffoflik</h2>
+  <p>Tajribali dasturchilar odatda kam sonli rangdan foydalanadi: bitta asosiy rang, kulrang ottenkalar va holatlar uchun yashil/qizil. Shu qoida sahifani toza ko'rsatadi.</p>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Maqsad</th><th>Odatiy tanlov</th><th>Misol</th></tr>
+      <tr><td>Asosiy matn</td><td><code>text-gray-900</code></td><td>Sarlavhalar, asosiy paragraf</td></tr>
+      <tr><td>Yordamchi matn</td><td><code>text-gray-500</code> / <code>text-gray-600</code></td><td>Izoh, sana, tavsif</td></tr>
+      <tr><td>Sahifa foni</td><td><code>bg-white</code> / <code>bg-gray-50</code></td><td>Umumiy fon</td></tr>
+      <tr><td>Asosiy tugma</td><td><code>bg-blue-600 text-white</code></td><td>Asosiy harakat</td></tr>
+      <tr><td>Muvaffaqiyat / xato</td><td><code>text-green-600</code> / <code>text-red-600</code></td><td>Xabarlar</td></tr>
+    </table>
+  </div>
+
+<pre class="code" data-lang="html" data-label="shaffoflik"><code>&lt;!-- rang/foiz — shaffoflik --&gt;
+&lt;div class="bg-black/50"&gt;50% shaffof qora fon&lt;/div&gt;
+&lt;p class="text-gray-900/70"&gt;70% quvvatli matn&lt;/p&gt;
+
+&lt;!-- opacity — butun elementni xira qiladi --&gt;
+&lt;div class="opacity-50"&gt;Butun element 50%&lt;/div&gt;</code></pre>
+
+  <div class="note">
+    <span class="note-t">Farqini eslang</span>
+    <p><code class="inline">bg-black/50</code> faqat <b>fonni</b> shaffof qiladi, ichidagi matn aniq qoladi. <code class="inline">opacity-50</code> esa element va uning ichidagi <b>hammasini</b> xira qiladi. Rasm ustidagi yarim shaffof qatlam kerak bo'lsa, birinchisini ishlating.</p>
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 3 · O'lchamlar</span>
+  <h2>O'lchamlar: <code class="inline">w-*</code>, <code class="inline">h-*</code>, <code class="inline">max-w-*</code></h2>
+  <p>05-moduldagi <code class="inline">width</code>, <code class="inline">height</code>, <code class="inline">max-width</code> xususiyatlari Tailwind'da ham xuddi shu skalada (son × 4px) yoki foizda yoziladi.</p>
+
+  <div class="cols">
+    <div>
+      <table class="tbl">
+        <tr><th>Class</th><th>CSS</th></tr>
+        <tr><td><code>w-32</code></td><td><code>width: 8rem</code> (128px)</td></tr>
+        <tr><td><code>w-full</code></td><td><code>width: 100%</code></td></tr>
+        <tr><td><code>w-1/2</code></td><td><code>width: 50%</code></td></tr>
+        <tr><td><code>h-24</code></td><td><code>height: 6rem</code> (96px)</td></tr>
+        <tr><td><code>size-10</code></td><td>eni ham, bo'yi ham 40px</td></tr>
+        <tr><td><code>min-h-screen</code></td><td>kamida ekran balandligi</td></tr>
+      </table>
+    </div>
+    <div>
+      <table class="tbl">
+        <tr><th>Class</th><th>Maksimal kenglik</th></tr>
+        <tr><td><code>max-w-xs</code></td><td>320px</td></tr>
+        <tr><td><code>max-w-sm</code></td><td>384px</td></tr>
+        <tr><td><code>max-w-md</code></td><td>448px</td></tr>
+        <tr><td><code>max-w-lg</code></td><td>512px</td></tr>
+        <tr><td><code>max-w-4xl</code></td><td>896px</td></tr>
+      </table>
+    </div>
+  </div>
+
+<pre class="code" data-lang="html" data-label="markazlashgan blok"><code>&lt;div class="max-w-sm mx-auto p-6"&gt;
+  &lt;!-- eni ko'pi bilan 384px, o'rtada turadi --&gt;
+&lt;/div&gt;
+
+&lt;img src="rasm.jpg" alt="Rasm" class="w-full h-48 object-cover"&gt;</code></pre>
+
+  <div class="note tip">
+    <span class="note-t">mx-auto — o'rtaga qo'yish</span>
+    <p><code class="inline">mx-auto</code> chap va o'ng margin'ni <code class="inline">auto</code> qiladi (04-moduldagi <code class="inline">margin: 0 auto</code>). U faqat elementga aniq kenglik (<code class="inline">max-w-*</code> yoki <code class="inline">w-*</code>) berilganda markazlaydi. <code class="inline">object-cover</code> 06-moduldagi <code class="inline">object-fit: cover</code> bilan bir xil.</p>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 4 · Fon</span>
+  <h2>Fon: rang, rasm va gradient</h2>
+
+  <div class="cols">
+    <div>
+      <h3>Fon rasmi</h3>
+<pre class="code" data-lang="html" data-label="fon rasmi"><code>&lt;div class="h-64 bg-cover bg-center
+            bg-[url('images/hero.jpg')]"&gt;
+  ...
+&lt;/div&gt;</code></pre>
+      <table class="tbl">
+        <tr><td><code>bg-cover</code></td><td>Butun joyni to'ldiradi</td></tr>
+        <tr><td><code>bg-center</code></td><td>Rasm o'rtadan joylashadi</td></tr>
+        <tr><td><code>bg-no-repeat</code></td><td>Takrorlanmaydi</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Gradient (ranglar o'tishi)</h3>
+<pre class="code" data-lang="html" data-label="gradient"><code>&lt;div class="bg-linear-to-r
+            from-blue-500 to-purple-600
+            text-white p-6 rounded-xl"&gt;
+  Chapdan o'ngga o'tuvchi rang
+&lt;/div&gt;</code></pre>
+      <table class="tbl">
+        <tr><td><code>bg-linear-to-r</code></td><td>Chapdan o'ngga</td></tr>
+        <tr><td><code>bg-linear-to-b</code></td><td>Yuqoridan pastga</td></tr>
+        <tr><td><code>from-*</code> / <code>to-*</code></td><td>Boshlang'ich va tugash rangi</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p>Gradient'da faqat <code class="inline">from-blue-500 to-purple-600</code> yozib, yo'nalish classini (<code class="inline">bg-linear-to-r</code>) tushirib qoldirishadi — natijada hech qanday gradient ko'rinmaydi. Uchala qism ham kerak: <b>yo'nalish</b> + <code class="inline">from-</code> + <code class="inline">to-</code>. Fon rasmida esa elementga <code class="inline">h-*</code> bering, aks holda u bo'yi 0 bo'lib "yo'qoladi".</p>
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 4 · Dekor</span>
+  <h2>Border va shadow (soya) utility'lari</h2>
+
+  <div class="cols">
+    <div>
+      <h3>Chegara va burchak</h3>
+      <table class="tbl">
+        <tr><td><code>border</code></td><td>1px chegara</td></tr>
+        <tr><td><code>border-2</code></td><td>2px chegara</td></tr>
+        <tr><td><code>border-b</code></td><td>Faqat pastki chegara</td></tr>
+        <tr><td><code>border-gray-200</code></td><td>Chegara rangi</td></tr>
+        <tr><td><code>rounded-md</code></td><td>6px burchak</td></tr>
+        <tr><td><code>rounded-lg</code></td><td>8px burchak</td></tr>
+        <tr><td><code>rounded-xl</code></td><td>12px burchak</td></tr>
+        <tr><td><code>rounded-full</code></td><td>To'liq doira/oval</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Soya (shadow)</h3>
+      <table class="tbl">
+        <tr><td><code>shadow-xs</code></td><td>Juda yengil, sezilmas soya</td></tr>
+        <tr><td><code>shadow-sm</code></td><td>Yengil, yumshoq soya</td></tr>
+        <tr><td><code>shadow-md</code></td><td>O'rtacha — kartochkalar uchun mos</td></tr>
+        <tr><td><code>shadow-lg</code></td><td>Chuqurroq, "ko'tarilgan" his</td></tr>
+        <tr><td><code>shadow-none</code></td><td>Soyani olib tashlaydi</td></tr>
+      </table>
+    </div>
+  </div>
+
+<pre class="code" data-lang="html" data-label="karta.html"><code>&lt;div class="border border-gray-200 rounded-xl shadow-md p-6 bg-white"&gt;
+  Kartochka kontenti
+&lt;/div&gt;
+
+&lt;img src="avatar.png" alt="Avatar" class="size-16 rounded-full"&gt;</code></pre>
+
+  <div class="note">
+    <span class="note-t">Yumaloq rasm — ikki class</span>
+    <p>Doira shaklidagi avatar uchun elementning eni va bo'yi teng bo'lishi kerak (<code class="inline">size-16</code> yoki <code class="inline">w-16 h-16</code>) va <code class="inline">rounded-full</code> berilishi lozim. 06-modulda ko'rgan <code class="inline">border-radius: 50%</code> ning qisqa yozuvi.</p>
+  </div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section class="slide">
+  <span class="eyebrow">Amaliyot · Jonli mashq</span>
+  <h2>Amaliy: mahsulot (product) kartochkasi — jonli mashq</h2>
+  <p>Bu mashq bugun o'rgangan deyarli hamma narsani birlashtiradi: typography, rang, o'lcham, fon, <code class="inline">rounded</code> va <code class="inline">shadow</code>. Kartochkalar hozircha ustma-ust turadi — yonma-yon joylashtirishni 11-modulda (Layout) o'rganamiz. Chapdagi classlarni o'zgartiring, o'ngda natijani ko'ring.</p>
+
+  <div class="live">
+    <div class="live-head">
+      <span class="dot"></span> mahsulot-kartochkasi.html
+      <span class="sp"></span>
+      <button class="live-reset" type="button">↺ Qayta</button>
+    </div>
+    <div class="live-body">
+      <div class="live-editor">
+<textarea spellcheck="false">
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 p-6">
+
+<div class="max-w-sm mx-auto space-y-6">
+
+  <div class="bg-white rounded-2xl shadow-md p-4">
+    <div class="h-32 rounded-xl bg-blue-100 text-5xl text-center leading-[8rem]">👟</div>
+    <p class="mt-4 font-semibold text-gray-800">Krossovka "Runner"</p>
+    <p class="text-sm text-gray-500 leading-relaxed">Yengil va qulay, kundalik yurish uchun.</p>
+    <p class="mt-3 text-lg font-bold text-gray-900">249 000 so'm</p>
+    <button class="mt-3 bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Savatga</button>
+  </div>
+
+  <div class="bg-white rounded-2xl shadow-md p-4">
+    <div class="h-32 rounded-xl bg-lime-300 text-center py-3">
+      <img src="images/kepka.png" alt="Merch kepka" class="h-24 inline-block">
+    </div>
+    <p class="mt-4 font-semibold text-gray-800">Kepka "Merch"</p>
+    <p class="text-sm text-gray-500 leading-relaxed">Bir o'lcham hammaga mos keladi.</p>
+    <p class="mt-3 text-lg font-bold text-gray-900">99 000 so'm</p>
+    <button class="mt-3 bg-gray-900 text-white text-sm font-semibold px-4 py-2 rounded-lg">Savatga</button>
+  </div>
+
+  <div class="rounded-2xl p-6 text-white bg-linear-to-r from-blue-500 to-purple-600 shadow-lg">
+    <p class="text-xs uppercase tracking-wide opacity-80">Aksiya</p>
+    <p class="mt-1 text-2xl font-bold leading-tight">Barcha mahsulotlarga 20% chegirma</p>
+  </div>
+
+</div>
+
+</body>
+</html>
+</textarea>
+      </div>
+      <div class="live-preview"><iframe title="Natija"></iframe></div>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Sinab ko'ring</span>
+    <p>Birinchi tugmadagi <code class="inline">bg-blue-600</code>ni <code class="inline">bg-purple-600</code>ga o'zgartiring. Uchinchi blokda <code class="inline">from-blue-500 to-purple-600</code>ni <code class="inline">from-emerald-400 to-blue-600</code>ga almashtiring. <code class="inline">shadow-md</code>ni <code class="inline">shadow-xl</code>ga o'zgartirib, soya farqini ko'ring.</p>
+  </div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section class="slide">
+  <span class="eyebrow">Xatolar</span>
+  <h2>Eng ko'p uchraydigan xatolar</h2>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th style="width:26%">Xato</th><th style="width:37%">Nima bo'ladi</th><th>Yechim</th></tr>
+      <tr>
+        <td><b>Rang ottenkasini yozmaslik</b></td>
+        <td><code>text-blue</code> yoki <code>bg-blue</code> — ottenka raqamisiz class ishlamaydi</td>
+        <td>Har doim <code>{rang}-{ottenka}</code> to'liq yozilsin, masalan <code>bg-blue-500</code></td>
+      </tr>
+      <tr>
+        <td><b><code>text-center</code> bilan blokni markazlash</b></td>
+        <td>Matn o'rtaga tushadi, lekin quti o'z joyida qoladi</td>
+        <td>Blokni markazlash uchun <code>max-w-* mx-auto</code> ishlating</td>
+      </tr>
+      <tr>
+        <td><b>Gradient'da yo'nalishni unutish</b></td>
+        <td><code>from-blue-500 to-purple-600</code> yozilgan, lekin hech narsa ko'rinmaydi</td>
+        <td><code>bg-linear-to-r</code> kabi yo'nalish classini qo'shing</td>
+      </tr>
+      <tr>
+        <td><b>Fon rasmli elementga balandlik bermaslik</b></td>
+        <td>Element ichida matn bo'lmasa, bo'yi 0 — rasm ko'rinmaydi</td>
+        <td><code>h-64</code> yoki <code>min-h-*</code> bering</td>
+      </tr>
+      <tr>
+        <td><b>Fon rangiga mos matn rangini unutish</b></td>
+        <td>To'q fonda to'q matn — o'qilmaydi</td>
+        <td>To'q fon (<code>bg-gray-900</code>)ga <code>text-white</code> juftlang</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="note bad">
+    <span class="note-t">Eng muhim maslahat</span>
+    <p>Natija kutilganidek chiqmasa, avval class nomini qayta tekshiring, keyin DevTools'da (F12) elementni tanlab, qaysi stil qo'llanayotganini ko'ring. IntelliSense'da class ustiga hover qilib, u aynan nima qilishini bilib oling.</p>
+  </div>
+</section>
+
+<!-- ===== 12 ===== -->
+<section class="slide">
+  <span class="eyebrow">Best practice</span>
+  <h2>Yaxshi amaliyot — qisqacha</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Rang va shrift o'lchamlari uchun standart skaladan foydalaning — tasodifiy qiymatlar (<code class="inline">text-[17px]</code>) dan qoching.</li>
+        <li>Kam rang ishlating: bitta asosiy rang va kulrang ottenkalar sahifani toza ko'rsatadi.</li>
+        <li>Sarlavhaga <code class="inline">leading-tight</code>, uzun paragrafga <code class="inline">leading-relaxed</code> bering.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Kartochkaga odatda <code class="inline">rounded-xl</code> + <code class="inline">shadow-md</code> + <code class="inline">p-4</code>…<code class="inline">p-6</code> yetarli — soyani haddan oshirmang.</li>
+        <li>Classlarni mantiqiy tartibda yozing: o'lcham → spacing → matn → rang → border/shadow.</li>
+        <li>Fon rangini o'zgartirsangiz, matn rangi ham o'qilishini tekshiring.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">Keyingi qadam</span>
+    <p>11-modulda bu kartochkalarni qatorga va katakchalarga joylashtirishni — <code class="inline">flex</code> va <code class="inline">grid</code> — o'rganamiz, shuningdek <code class="inline">position</code>, <code class="inline">z-index</code> va <code class="inline">overflow</code> bilan ishlaymiz.</p>
+  </div>
+</section>
+
+<!-- ===== 13 ===== -->
+<section class="slide">
+  <span class="eyebrow">Amaliy vazifa</span>
+  <h2>Uyga vazifa: profil kartochkasi</h2>
+  <p>Yangi HTML fayl oching, <code class="inline">&lt;head&gt;</code> ichiga Tailwind CDN scriptini qo'ying (<code class="inline">tailwind.css</code> fayli ham yonida tursin).</p>
+
+  <div class="task">
+    <h4><span class="n">1</span> Profil kartochkasi</h4>
+    <ol>
+      <li>Sahifa foniga <code class="inline">bg-gray-50</code> bering, kartochkani <code class="inline">max-w-sm mx-auto</code> bilan markazlang.</li>
+      <li>Kartochka: <code class="inline">bg-white rounded-2xl shadow-md p-6 text-center</code>.</li>
+      <li>Ichiga yumaloq avatar qo'shing: <code class="inline">size-24 rounded-full</code> (06-moduldagi <code class="inline">avatar.png</code> rasmidan foydalanishingiz mumkin).</li>
+      <li>Ism (<code class="inline">text-xl font-bold</code>), kasb (<code class="inline">text-sm text-gray-500</code>), 2–3 qatorli qisqa tavsif (<code class="inline">leading-relaxed</code>) yozing.</li>
+      <li>Pastiga bitta tugma qo'shing: <code class="inline">bg-blue-600 text-white font-semibold px-6 py-2 rounded-lg</code>.</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <h4><span class="n">2</span> Aksiya bloki</h4>
+    <ol>
+      <li>Kartochka ustiga gradient fonli blok qo'shing (<code class="inline">bg-linear-to-r from-... to-...</code>).</li>
+      <li>Ichida <code class="inline">uppercase tracking-wide</code> kichik yozuv va katta sarlavha bo'lsin.</li>
+    </ol>
+    <div class="crit">
+      <b>Baholash mezoni:</b> alohida CSS fayl yozilmagan · avatar aynan yumaloq · kamida 3 xil o'lchamdagi matn ishlatilgan · rang ottenkalari to'g'ri yozilgan · <code class="inline">rounded</code> va <code class="inline">shadow</code> kartochkada mavjud · gradient yo'nalish classi bilan yozilgan · matn har bir fonda o'qiladi.
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-t">Tekshirish</span>
+    <p>Brauzerda ochib, DevTools'da (F12) kartochkaning eni <code class="inline">max-w-sm</code> bo'yicha 384px dan oshmayotganini tekshiring.</p>
+  </div>
+</section>
+
+<!-- ===== 14 ===== -->
+<section class="slide">
+  <span class="eyebrow">Yakun</span>
+  <h2>Xulosa</h2>
+
+  <div class="recap">
+    <div><b>Typography</b><code class="inline">text-*</code> o'lcham, <code class="inline">font-*</code> qalinlik, <code class="inline">leading-*</code> qator oralig'i — sarlavha va paragrafni alohida stillaysiz.</div>
+    <div><b>Ranglar</b><code class="inline">{rang}-{ottenka}</code> shaklida: <code class="inline">text-</code>, <code class="inline">bg-</code>, <code class="inline">border-</code>; <code class="inline">/50</code> bilan shaffoflik.</div>
+    <div><b>O'lchamlar</b><code class="inline">w-*</code>, <code class="inline">h-*</code>, <code class="inline">max-w-*</code> va markazlash uchun <code class="inline">mx-auto</code>.</div>
+    <div><b>Fon</b>Rang, rasm (<code class="inline">bg-cover bg-center</code>) va gradient (<code class="inline">bg-linear-to-r from-* to-*</code>).</div>
+    <div><b>Border va shadow</b><code class="inline">border</code>, <code class="inline">rounded-xl</code>, <code class="inline">shadow-md</code> — kartochka uchun odatiy uchlik.</div>
+    <div><b>Keyingi qadam</b>11-modul: elementlarni qatorga va katakchalarga joylash — <code class="inline">flex</code>, <code class="inline">grid</code>, <code class="inline">position</code>.</div>
+  </div>
+
+  <h3 style="margin-top:30px">Savol-javob</h3>
+  <div class="quiz">
+    <div class="q">
+      <p>1. <code class="inline">text-center</code> va <code class="inline">mx-auto</code> farqi nimada?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans"><code>text-center</code> faqat ichidagi matnni tekislaydi; <code>mx-auto</code> esa kengligi aniq berilgan elementning o'zini ota-elementi o'rtasiga qo'yadi (chap va o'ng margin <code>auto</code>).</div>
+    </div>
+    <div class="q">
+      <p>2. Nega <code class="inline">bg-blue</code> deb yozish ishlamaydi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Chunki Tailwind'da rang classlari <code>{rang}-{ottenka}</code> ko'rinishida yoziladi — ottenka (masalan <code>-500</code>) majburiy qism. To'g'ri yozuv: <code>bg-blue-500</code>.</div>
+    </div>
+    <div class="q">
+      <p>3. <code class="inline">bg-black/50</code> va <code class="inline">opacity-50</code> qanday farq qiladi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans"><code>bg-black/50</code> faqat fonni 50% shaffof qiladi, ichidagi matn aniq qoladi. <code>opacity-50</code> esa elementning o'zini va ichidagi hamma narsani xira qiladi.</div>
+    </div>
+    <div class="q">
+      <p>4. Gradient ko'rinishi uchun qaysi uchta qism kerak?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Yo'nalish classi (masalan <code>bg-linear-to-r</code>) va boshlang'ich hamda tugash ranglari (<code>from-blue-500</code> va <code>to-purple-600</code>). Yo'nalishsiz gradient ko'rinmaydi.</div>
+    </div>
+    <div class="q">
+      <p>5. Yumaloq avatar uchun qaysi classlar kerak?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Teng eni va bo'yi (<code>size-16</code> yoki <code>w-16 h-16</code>) hamda <code>rounded-full</code>. Rasm cho'zilmasligi uchun odatda <code>object-cover</code> ham qo'shiladi.</div>
+    </div>
+  </div>
+
+  <div class="lesson-jump">
+    <a href="../09-tailwind-kirish/index.html"><b>Oldingi modul</b><span>← 09-modul: Tailwind CSS'ga kirish va sozlash</span></a>
+    <a href="../11-tailwind-layout/index.html"><b>Keyingi modul</b><span>11-modul: Tailwind CSS — layout (Display, Position, Flex, Grid) →</span></a>
+  </div>
+</section>
+
+<!-- ===== 15 ===== -->
+<section class="slide">
+  <span class="eyebrow">Qo'shimcha</span>
+  <h2>Tezkor qo'llanma: bugungi classlar bir joyda</h2>
+  <p>Bu jadvalni xatcho'p qiling — uyga vazifa va keyingi darslarda tez-tez qaytasiz.</p>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Maqsad</th><th>Classlar</th></tr>
+      <tr><td>Matn o'lchami</td><td><code>text-sm</code> <code>text-base</code> <code>text-lg</code> <code>text-xl</code> <code>text-2xl</code> <code>text-4xl</code></td></tr>
+      <tr><td>Qalinlik</td><td><code>font-normal</code> <code>font-medium</code> <code>font-semibold</code> <code>font-bold</code></td></tr>
+      <tr><td>Tekislash</td><td><code>text-left</code> <code>text-center</code> <code>text-right</code></td></tr>
+      <tr><td>Qator va harf oralig'i</td><td><code>leading-tight</code> <code>leading-relaxed</code> <code>tracking-wide</code></td></tr>
+      <tr><td>Rang</td><td><code>text-gray-500</code> <code>bg-blue-600</code> <code>border-gray-200</code> <code>bg-black/50</code></td></tr>
+      <tr><td>O'lcham</td><td><code>w-full</code> <code>h-32</code> <code>size-10</code> <code>max-w-sm</code> <code>mx-auto</code></td></tr>
+      <tr><td>Fon</td><td><code>bg-cover</code> <code>bg-center</code> <code>bg-linear-to-r</code> <code>from-*</code> <code>to-*</code></td></tr>
+      <tr><td>Chegara va burchak</td><td><code>border</code> <code>border-2</code> <code>rounded-lg</code> <code>rounded-xl</code> <code>rounded-full</code></td></tr>
+      <tr><td>Soya</td><td><code>shadow-sm</code> <code>shadow-md</code> <code>shadow-lg</code></td></tr>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<div class="deck-nav">
+  <button data-prev type="button" title="Oldingi (←)">‹</button>
+  <span class="hint">← → varaqlash · <kbd>O</kbd> ro'yxat · <kbd>F</kbd> to'liq ekran</span>
+  <button data-next type="button" title="Keyingi (→)">›</button>
+</div>
+
+<div class="deck-overview"><h3>Slaydlar ro'yxati</h3><div class="ov-grid"></div></div>
+
+<script src="../assets/js/deck.js"></script>
+</body>
+</html>

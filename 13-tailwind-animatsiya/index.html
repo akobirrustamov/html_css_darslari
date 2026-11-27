@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13-modul · Tailwind CSS: animatsiya, interaktivlik va dark mode</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="deck" data-lesson="19">
+
+<div class="deck-bar">
+  <a class="home" href="../index.html">← Kurs</a>
+  <span class="title">13-modul · Tailwind CSS: animatsiya, interaktivlik va dark mode</span>
+  <span class="spacer"></span>
+  <div class="deck-tools">
+    <button class="tool" data-overview type="button" title="Slaydlar ro'yxati (O)">☰</button>
+    <button class="tool" data-theme-toggle type="button" title="Mavzu">☾</button>
+    <span class="counter">1 / 15</span>
+  </div>
+</div>
+<div class="deck-progress"></div>
+
+<main class="deck-stage">
+
+<!-- ===== 1 ===== -->
+<section class="slide cover">
+  <div class="lesson-no">13-modul</div>
+  <h1>Tailwind CSS: animatsiya,<br>interaktivlik va dark mode</h1>
+  <p>Hozirgacha sahifangiz statik edi: chiroyli, lekin "jonsiz". Bugun unga foydalanuvchi harakatiga javob beradigan holatlar (<code class="inline">hover:</code>, <code class="inline">focus:</code>, <code class="inline">active:</code>), silliq o'tishlar, siljish va kattalashish, tayyor animatsiyalar hamda qorong'i rejim qo'shamiz. Bularsiz hech qanday zamonaviy sayt to'liq sanalmaydi.</p>
+  <div class="cover-plan">
+    <div><b>Reja 1</b>Holat prefikslari — <code class="inline">hover:</code>, <code class="inline">focus:</code>, <code class="inline">active:</code></div>
+    <div><b>Reja 2</b><code class="inline">transition</code> — silliq o'tish va <code class="inline">transform</code> — siljish, kattalashish, burilish</div>
+    <div><b>Reja 3</b>Tayyor animatsiyalar — <code class="inline">animate-spin</code>, <code class="inline">animate-pulse</code>, <code class="inline">animate-bounce</code></div>
+    <div><b>Reja 4</b>Dark Mode — <code class="inline">dark:</code> bilan qorong'i rejim</div>
+    <div><b>Amaliyot</b>Interaktiv komponentlar — jonli mashq va uyga vazifa</div>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="slide">
+  <span class="eyebrow">Maqsad</span>
+  <h2>Dars oxirida siz nima qila olasiz</h2>
+  <p class="big">Dars oxirida siz istalgan tugma, kartochka va havolani sichqoncha va klaviaturaga to'g'ri javob beradigan, silliq o'zgaradigan, kerak joyda harakatlanadigan va qorong'i rejimni qo'llab-quvvatlaydigan qila olasiz — <b>alohida CSS yoki JavaScript yozmasdan</b>.</p>
+  <div class="cardset">
+    <div class="card">
+      <span class="ico">🖱️</span>
+      <h4>Holat prefikslari</h4>
+      <p><code class="inline">hover:</code>, <code class="inline">focus:</code>, <code class="inline">active:</code> bilan tugma va inputlarga interaktivlik qo'shasiz.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🎞️</span>
+      <h4>Transition va transform</h4>
+      <p>Rang, o'lcham va joy o'zgarishini sakratmasdan, silliq qilasiz: <code class="inline">transition</code>, <code class="inline">scale-*</code>, <code class="inline">-translate-y-*</code>.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🔄</span>
+      <h4>Tayyor animatsiyalar</h4>
+      <p><code class="inline">animate-spin</code>, <code class="inline">animate-pulse</code>, <code class="inline">animate-bounce</code> — yuklanish belgisi va diqqat tortuvchi elementlar.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🌙</span>
+      <h4>Dark Mode</h4>
+      <p><code class="inline">dark:</code> prefiksi bilan sahifangiz qorong'i rejimda ham to'g'ri va o'qishga qulay ko'rinadi.</p>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">12-modulning davomi</span>
+    <p>12-modulda <code class="inline">md:</code> kabi prefikslar <b>ekran o'lchamiga</b> bog'liq edi. Bugungi prefikslar esa <b>foydalanuvchi harakatiga</b> (<code class="inline">hover:</code>) va <b>tizim rejimiga</b> (<code class="inline">dark:</code>) bog'liq — yozilish usuli xuddi shunday.</p>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 1 · Holat prefikslari</span>
+  <h2>Harakatga bog'liq stillar: <code class="inline">hover:</code> <code class="inline">focus:</code> <code class="inline">active:</code></h2>
+  <p>Oddiy CSS'da <code class="inline">:hover</code> va <code class="inline">:focus</code> pseudo-klasslari alohida qator sifatida yoziladi. Tailwind'da bu ham xuddi <code class="inline">md:</code> kabi prefiks orqali beriladi — farqi shuki, bu safar ekran o'lchamiga emas, <b>foydalanuvchi harakatiga</b> bog'liq.</p>
+
+  <div class="vs">
+    <div class="no">
+      <div class="vs-h">Sof CSS — alohida qoidalar</div>
+<pre class="code" data-lang="css" data-label="style.css"><code>.tugma { background: #2563eb; }
+.tugma:hover { background: #1d4ed8; }
+.tugma:active { transform: scale(0.95); }</code></pre>
+    </div>
+    <div class="ok">
+      <div class="vs-h">Tailwind — prefiks bilan</div>
+<pre class="code" data-lang="html" data-label="index.html"><code>&lt;button class="bg-blue-600 hover:bg-blue-700
+               active:scale-95 text-white
+               px-6 py-3 rounded-lg"&gt;
+  Yuborish
+&lt;/button&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="cardset">
+    <div class="card">
+      <h4><code class="inline">hover:</code></h4>
+      <p>Sichqoncha ustiga kelganda rang/ko'rinish o'zgaradi — masalan <code class="inline">hover:bg-blue-700</code>.</p>
+    </div>
+    <div class="card">
+      <h4><code class="inline">focus:</code></h4>
+      <p>Elementga fokus tushganda (klaviaturada <kbd>Tab</kbd> bosib o'tganda ham) o'zgaradi — masalan <code class="inline">focus:ring-2</code>.</p>
+    </div>
+    <div class="card">
+      <h4><code class="inline">active:</code></h4>
+      <p>Bosilib turgan paytdagi holat — masalan <code class="inline">active:scale-95</code> tugmani biroz kichraytiradi.</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-t">Telefonda hover</span>
+    <p>Sensorli ekranda sichqoncha yo'q, shuning uchun <code class="inline">hover:</code> telefonlarda deyarli ishlamaydi. Muhim ma'lumotni faqat hover orqali ko'rsatmang — hover faqat "qo'shimcha chiroy" sifatida bo'lsin.</p>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 1 · Fokus</span>
+  <h2>Input va fokus: <code class="inline">focus:</code> ni to'g'ri yozish</h2>
+  <p>Fokus — klaviatura bilan yurayotgan yoki inputga bosgan foydalanuvchi qayerda turganini ko'rsatadigan belgi. Brauzer standart ko'k chiziq chizadi, biz uni o'z dizaynimizga almashtiramiz.</p>
+
+<pre class="code" data-lang="html" data-label="input.html"><code>&lt;input type="text" placeholder="Ismingiz"
+       class="border border-gray-300 rounded-lg px-4 py-2
+              focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+              focus:outline-none transition"&gt;
+
+&lt;button class="bg-blue-600 text-white px-6 py-3 rounded-lg
+               focus:outline-none focus:ring-2 focus:ring-blue-300"&gt;
+  Yuborish
+&lt;/button&gt;</code></pre>
+
+  <div class="vs">
+    <div class="no">
+      <div class="vs-h">Noto'g'ri — fokus butunlay ko'rinmaydi</div>
+<pre class="code" data-lang="html"><code>&lt;button class="focus:outline-none"&gt;
+  Yuborish
+&lt;/button&gt;
+
+&lt;!-- Standart outline olib tashlandi,
+     lekin o'rniga hech narsa yo'q --&gt;</code></pre>
+    </div>
+    <div class="ok">
+      <div class="vs-h">To'g'ri — o'z fokus stilingiz bilan</div>
+<pre class="code" data-lang="html"><code>&lt;button class="focus:outline-none
+               focus:ring-2 focus:ring-blue-300"&gt;
+  Yuborish
+&lt;/button&gt;
+
+&lt;!-- Standart outline o'rniga
+     o'zimizning ring ko'rinadi --&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="note bad">
+    <span class="note-t">Qoida</span>
+    <p>Standart brauzer outline'ini (<code class="inline">focus:outline-none</code>) olib tashlasangiz, albatta o'z fokus stilingizni (<code class="inline">focus:ring-*</code> yoki <code class="inline">focus:border-*</code>) bering. Bu — qulaylik (accessibility) bo'yicha eng muhim odatlardan biri: klaviatura foydalanuvchisi qaysi elementda turganini ko'rishi shart.</p>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Transition</span>
+  <h2><code class="inline">transition</code> — silliq o'tish</h2>
+  <p>Faqat <code class="inline">hover:bg-blue-700</code> yozsangiz, rang bir lahzada "sakrab" o'zgaradi. <code class="inline">transition</code> qo'shsangiz, o'zgarish bir necha yuz millisekund davomida silliq bo'ladi. Bu sof CSS'dagi <code class="inline">transition: ... 0.2s</code> ning qisqa yozuvi.</p>
+
+  <div class="cols">
+    <div>
+      <table class="tbl">
+        <tr><th>Class</th><th>Nima qiladi</th></tr>
+        <tr><td><code>transition</code></td><td>Rang, soya, transform va boshqalarni silliq o'zgartiradi</td></tr>
+        <tr><td><code>transition-colors</code></td><td>Faqat rang o'zgarishini silliqlaydi</td></tr>
+        <tr><td><code>duration-200</code></td><td>Davomiyligi 200ms</td></tr>
+        <tr><td><code>duration-500</code></td><td>Davomiyligi 500ms (sekinroq)</td></tr>
+        <tr><td><code>ease-in-out</code></td><td>Boshi va oxiri sekin, o'rtasi tez</td></tr>
+        <tr><td><code>delay-150</code></td><td>150ms kutib boshlaydi</td></tr>
+      </table>
+    </div>
+    <div>
+<pre class="code" data-lang="html" data-label="misol"><code>&lt;button class="bg-blue-600 hover:bg-blue-700
+               text-white px-6 py-3 rounded-lg
+               transition duration-200"&gt;
+  Silliq tugma
+&lt;/button&gt;</code></pre>
+      <div class="note tip" style="margin-top:12px">
+        <span class="note-t">Qaysi davomiylik?</span>
+        <p>Tugma va havola uchun <code class="inline">duration-150</code>…<code class="inline">duration-300</code> yetarli. Juda sekin animatsiya sahifani "og'ir" ko'rsatadi.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p><code class="inline">transition</code> ni <b>hover:</b> ichiga yozishadi (<code class="inline">hover:transition</code>) — natijada faqat sichqoncha kelganda silliq bo'ladi, ketganda sakraydi. <code class="inline">transition</code> har doim <b>prefikssiz</b>, elementning o'ziga yoziladi.</p>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Transform</span>
+  <h2><code class="inline">transform</code>: kattalashish, burilish va siljish</h2>
+  <p>Element o'rnini boshqa elementlarni surmasdan o'zgartirish uchun <code class="inline">scale</code>, <code class="inline">rotate</code> va <code class="inline">translate</code> ishlatiladi. Tailwind'da alohida <code class="inline">transform</code> classi yozish shart emas.</p>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Class</th><th>Natija</th></tr>
+      <tr><td><code>scale-95</code> / <code>scale-105</code></td><td>95% (kichik) / 105% (katta)</td></tr>
+      <tr><td><code>rotate-3</code> / <code>-rotate-3</code></td><td>3° ga burish / teskari</td></tr>
+      <tr><td><code>-translate-y-1</code></td><td>Yuqoriga 4px siljitish</td></tr>
+      <tr><td><code>translate-x-4</code></td><td>O'ngga 16px siljitish</td></tr>
+    </table>
+  </div>
+
+<pre class="code" data-lang="html" data-label="kartochka.html"><code>&lt;div class="p-6 rounded-xl border border-gray-200 bg-white
+            hover:shadow-lg hover:-translate-y-1
+            transition duration-200"&gt;
+  Ustiga kelsangiz, biroz ko'tariladi
+&lt;/div&gt;
+
+&lt;button class="bg-blue-600 text-white px-6 py-3 rounded-lg
+               hover:scale-105 active:scale-95 transition"&gt;
+  Kattalashadi va bosilganda kichrayadi
+&lt;/button&gt;</code></pre>
+
+  <div class="note">
+    <span class="note-t">Eng ko'p ishlatiladigan juftlik</span>
+    <p>Kartochka uchun <code class="inline">hover:-translate-y-1 hover:shadow-lg</code>, tugma uchun <code class="inline">hover:scale-105 active:scale-95</code>. Ikkala holatda ham <code class="inline">transition</code> yozishni unutmang.</p>
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 3 · Animate</span>
+  <h2>Tayyor animatsiyalar: <code class="inline">animate-*</code></h2>
+  <p><code class="inline">transition</code> — bir holatdan boshqasiga o'tish. <code class="inline">animate-*</code> esa o'zi takrorlanib turadigan tayyor animatsiya: foydalanuvchi hech narsa qilmasa ham harakatlanadi.</p>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Class</th><th>Nima qiladi</th><th>Qayerda ishlatiladi</th></tr>
+      <tr><td><code>animate-spin</code></td><td>Aylanadi</td><td>Yuklanish (loading) belgisi</td></tr>
+      <tr><td><code>animate-pulse</code></td><td>Yengil miltillaydi</td><td>Kontent yuklanayotganini bildiruvchi "skelet"</td></tr>
+      <tr><td><code>animate-bounce</code></td><td>Sakraydi</td><td>"Pastga skroll qiling" strelkasi</td></tr>
+      <tr><td><code>animate-ping</code></td><td>Kengayib so'nadigan to'lqin</td><td>Bildirishnoma nuqtasi</td></tr>
+    </table>
+  </div>
+
+<pre class="code" data-lang="html" data-label="misol"><code>&lt;!-- Aylanuvchi spinner --&gt;
+&lt;div class="size-8 rounded-full border-4 border-gray-200
+            border-t-blue-600 animate-spin"&gt;&lt;/div&gt;
+
+&lt;!-- Yuklanayotgan kartochka (skelet) --&gt;
+&lt;div class="animate-pulse space-y-3 p-4"&gt;
+  &lt;div class="h-4 bg-gray-200 rounded w-3/4"&gt;&lt;/div&gt;
+  &lt;div class="h-4 bg-gray-200 rounded"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="note warn">
+    <span class="note-t">Haddan oshirmang</span>
+    <p>Bir sahifada ko'p miltillovchi va sakrovchi element foydalanuvchini charchatadi. Ba'zi odamlar harakatdan bosh aylanishini sezadi — ular uchun <code class="inline">motion-reduce:animate-none</code> ni qo'shish yaxshi odat: u tizimda "harakatni kamaytirish" yoqilgan bo'lsa, animatsiyani o'chiradi.</p>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section class="slide">
+  <span class="eyebrow">Jonli mashq 1</span>
+  <h2>Sinab ko'ring: interaktiv tugmalar va kartochka</h2>
+  <p>Pastda bugungi holat va animatsiya classlari jonli ishlaydi. Sichqonchani elementlar ustiga olib boring, <kbd>Tab</kbd> bilan yuring, tugmani bosib turing.</p>
+
+  <div class="live">
+    <div class="live-head">
+      <span class="dot"></span> interaktiv.html
+      <span class="sp"></span>
+      <button class="live-reset" type="button">↺ Qayta</button>
+    </div>
+    <div class="live-body">
+      <div class="live-editor">
+<textarea spellcheck="false">
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 p-6">
+
+<div class="max-w-sm mx-auto space-y-6">
+
+  <!-- Tugmalar -->
+  <div class="space-y-3">
+    <button class="bg-blue-600 hover:bg-blue-700 active:scale-95
+                   text-white font-semibold px-6 py-3 rounded-lg
+                   focus:outline-none focus:ring-2 focus:ring-blue-300
+                   transition duration-200">
+      Asosiy tugma
+    </button>
+    <button class="border border-gray-300 hover:bg-gray-100 hover:scale-105
+                   text-gray-700 font-semibold px-6 py-3 rounded-lg
+                   focus:outline-none focus:ring-2 focus:ring-gray-300
+                   transition">
+      Ikkilamchi tugma
+    </button>
+  </div>
+
+  <!-- Input -->
+  <input type="text" placeholder="Ismingiz"
+         class="w-full border border-gray-300 rounded-lg px-4 py-2
+                focus:border-blue-500 focus:ring-2 focus:ring-blue-200
+                focus:outline-none transition">
+
+  <!-- Kartochka -->
+  <div class="p-6 rounded-xl border border-gray-200 bg-white
+              hover:shadow-lg hover:-translate-y-1 transition duration-200">
+    <h3 class="font-semibold text-gray-900 mb-2">Ko'tariladigan kartochka</h3>
+    <p class="text-sm text-gray-500">Ustiga kelsangiz, biroz ko'tarilib, soya chiqaradi.</p>
+  </div>
+
+  <!-- Animatsiyalar -->
+  <div class="flex items-center gap-6">
+    <div class="size-8 rounded-full border-4 border-gray-200 border-t-blue-600 animate-spin"></div>
+    <div class="animate-pulse space-y-2 flex-1">
+      <div class="h-3 bg-gray-200 rounded w-3/4"></div>
+      <div class="h-3 bg-gray-200 rounded"></div>
+    </div>
+    <span class="text-2xl animate-bounce">👇</span>
+  </div>
+
+</div>
+
+</body>
+</html>
+</textarea>
+      </div>
+      <div class="live-preview"><iframe title="Natija"></iframe></div>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Sinab ko'ring</span>
+    <p><code class="inline">duration-200</code>ni <code class="inline">duration-700</code>ga o'zgartiring — o'tish sekinlashadi. <code class="inline">hover:scale-105</code>ni <code class="inline">hover:rotate-3</code>ga almashtirib ko'ring. Birinchi tugmadan <code class="inline">transition duration-200</code>ni o'chirsangiz, rang qanday sakrab o'zgarishini ko'rasiz.</p>
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 4 · Dark Mode</span>
+  <h2>Qorong'i rejim: <code class="inline">dark:</code></h2>
+  <p>Ko'p zamonaviy sayt va ilovalar foydalanuvchiga qorong'i (dark) va yorug' (light) rejim tanlash imkonini beradi. Tailwind'da bu ham prefiks orqali, <code class="inline">dark:</code> bilan yoziladi — standart holatda light-mode stillari qo'llanadi, <code class="inline">dark:</code> prefiksli class'lar esa faqat qorong'i rejim yoqilganda ishga tushadi.</p>
+
+<pre class="code" data-lang="html" data-label="index.html"><code>&lt;div class="bg-white dark:bg-gray-900
+            text-gray-900 dark:text-gray-100
+            p-6 rounded-xl transition-colors"&gt;
+  &lt;h2 class="text-xl font-bold"&gt;Sarlavha&lt;/h2&gt;
+  &lt;p class="text-gray-500 dark:text-gray-400"&gt;
+    Bu matn ham qorong'i rejimda o'qishga qulay rangga ega bo'ladi.
+  &lt;/p&gt;
+&lt;/div&gt;</code></pre>
+
+  <div class="note tip">
+    <span class="note-t">Qanday ishlaydi</span>
+    <p>Xuddi <code class="inline">md:</code> ekran kengligiga qarab ishlagani kabi, <code class="inline">dark:</code> esa rejimga qarab ishlaydi. Tailwind CDN (v4) brauzerning tizim sozlamasidagi (<code class="inline">prefers-color-scheme</code>) qorong'i rejimni avtomatik aniqlaydi — qo'shimcha sozlash shart emas. Ya'ni foydalanuvchining telefoni yoki kompyuteri qorong'i rejimda bo'lsa, sahifangiz ham qorong'i bo'ladi.</p>
+  </div>
+
+  <div class="note">
+    <span class="note-t">Dark rejimni qanday sinab ko'rish</span>
+    <p>Kompyuteringiz tizim sozlamasidan (Windows: Sozlamalar → Shaxsiylashtirish → Ranglar; macOS: System Settings → Appearance) rejimni almashtiring. Yoki DevTools'da (<kbd>F12</kbd>) <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → <code class="inline">Show Rendering</code> → <b>Emulate CSS media feature prefers-color-scheme</b> ni <code class="inline">dark</code> qiling.</p>
+  </div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section class="slide">
+  <span class="eyebrow">Xato</span>
+  <h2>Fonni o'zgartirib, matnni unutmang</h2>
+  <p>Faqat fon rangiga <code class="inline">dark:bg-gray-900</code> berib, matn rangini unutib qo'yishadi — natijada qorong'i fonda to'q matn butunlay o'qilmay qoladi.</p>
+
+  <div class="vs">
+    <div class="no">
+      <div class="vs-h">Noto'g'ri — matn rangi unutilgan</div>
+<pre class="code" data-lang="html"><code>&lt;div class="bg-white dark:bg-gray-900
+            text-gray-900"&gt;
+  Bu matn dark rejimda
+  deyarli ko'rinmay qoladi
+&lt;/div&gt;</code></pre>
+    </div>
+    <div class="ok">
+      <div class="vs-h">To'g'ri — fon va matn birga o'zgaradi</div>
+<pre class="code" data-lang="html"><code>&lt;div class="bg-white dark:bg-gray-900
+            text-gray-900 dark:text-gray-100"&gt;
+  Bu matn har ikkala rejimda
+  ham o'qishga qulay
+&lt;/div&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="note bad">
+    <span class="note-t">Qoida</span>
+    <p>Har doim fon va matn rangini juft holda, birga o'zgartiring — <code class="inline">bg-*</code> yozgan har joyda <code class="inline">dark:bg-*</code>ni, <code class="inline">text-*</code> yozgan har joyda <code class="inline">dark:text-*</code>ni ham eslang. Chegara (<code class="inline">border-*</code>) rangini ham unutmang.</p>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Holatlarni birlashtirish</span>
+    <p>Prefikslarni ketma-ket yozish mumkin: <code class="inline">dark:hover:bg-gray-800</code> — qorong'i rejimda va sichqoncha ustiga kelganda. Bu 12-moduldagi <code class="inline">md:</code> bilan ham ishlaydi: <code class="inline">md:hover:bg-blue-700</code>.</p>
+  </div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section class="slide">
+  <span class="eyebrow">Jonli mashq 2</span>
+  <h2>Sinab ko'ring: qorong'i rejimni qo'llab-quvvatlovchi kartochka</h2>
+  <p>Pastdagi kartochka ham yorug', ham qorong'i rejimga moslangan. Qorong'i ko'rinishni ko'rish uchun oldingi slayddagi usul bilan rejimni almashtiring (tizim sozlamasi yoki DevTools'da <code class="inline">prefers-color-scheme: dark</code>).</p>
+
+  <div class="live">
+    <div class="live-head">
+      <span class="dot"></span> dark-demo.html
+      <span class="sp"></span>
+      <button class="live-reset" type="button">↺ Qayta</button>
+    </div>
+    <div class="live-body">
+      <div class="live-editor">
+<textarea spellcheck="false">
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 transition-colors p-6">
+
+<div class="max-w-sm mx-auto p-6 rounded-xl border border-gray-200
+            dark:border-gray-700 bg-white dark:bg-gray-800
+            hover:shadow-lg hover:-translate-y-1 transition duration-200">
+
+  <h3 class="font-semibold text-gray-900 dark:text-gray-100 mb-2">
+    Qorong'i rejim kartochkasi
+  </h3>
+  <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">
+    Tizim rejimini o'zgartiring — fon, matn va chegara birga o'zgaradi.
+  </p>
+
+  <button class="bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400
+                 text-white font-semibold px-5 py-2 rounded-lg
+                 focus:outline-none focus:ring-2 focus:ring-blue-300
+                 active:scale-95 transition">
+    Batafsil
+  </button>
+</div>
+
+</body>
+</html>
+</textarea>
+      </div>
+      <div class="live-preview"><iframe title="Natija"></iframe></div>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Diqqat qiling</span>
+    <p>Bitta tugmada uchta qatlam birga ishlatildi: <code class="inline">hover:</code> (sichqoncha), <code class="inline">focus:</code> (klaviatura) va <code class="inline">dark:</code> (rejim) — aynan shu uchtasi bugungi darsning markazi.</p>
+  </div>
+</section>
+
+<!-- ===== 12 ===== -->
+<section class="slide">
+  <span class="eyebrow">Xatolar</span>
+  <h2>Umumiy xatolar — bir joyda</h2>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th style="width:26%">Xato</th><th style="width:37%">Nima bo'ladi</th><th>Yechim</th></tr>
+      <tr>
+        <td><b><code>transition</code>ni unutish</b></td>
+        <td><code>hover:</code>/<code>dark:</code> o'zgarishlari sakrab, "qo'pol" ko'rinadi</td>
+        <td>Rang yoki holat o'zgaradigan har bir elementga <code>transition</code> qo'shing</td>
+      </tr>
+      <tr>
+        <td><b><code>hover:transition</code> deb yozish</b></td>
+        <td>Silliqlik faqat kirishda ishlaydi, chiqishda sakraydi</td>
+        <td><code>transition</code> prefikssiz, elementning o'ziga yoziladi</td>
+      </tr>
+      <tr>
+        <td><b><code>focus:outline-none</code> yolg'iz qoldirilgan</b></td>
+        <td>Klaviatura bilan yurgan foydalanuvchi qaysi elementda turganini ko'rmaydi</td>
+        <td><code>focus:outline-none</code>ga har doim <code>focus:ring-*</code> yoki <code>focus:border-*</code> qo'shing</td>
+      </tr>
+      <tr>
+        <td><b>Faqat fon rangiga <code>dark:</code> berish</b></td>
+        <td>Matn rangi o'zgarmay qoladi — qorong'i fonda to'q matn o'qilmaydi</td>
+        <td>Fon (<code>bg-*</code>), matn (<code>text-*</code>) va chegara rangini juft holda o'zgartiring</td>
+      </tr>
+      <tr>
+        <td><b>Hamma elementni animatsiyalash</b></td>
+        <td>Sahifa "bezovta" ko'rinadi, ba'zi foydalanuvchilar uchun noqulay</td>
+        <td>Animatsiyani kam ishlating; <code>motion-reduce:animate-none</code> qo'shing</td>
+      </tr>
+      <tr>
+        <td><b>Muhim narsani faqat hover'ga bog'lash</b></td>
+        <td>Telefonda hover yo'q — ma'lumot ko'rinmaydi</td>
+        <td>Muhim ma'lumot doim ko'rinib tursin, hover faqat qo'shimcha effekt bo'lsin</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 13 ===== -->
+<section class="slide">
+  <span class="eyebrow">Best practice</span>
+  <h2>Yaxshi amaliyot — qisqacha</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Har bir interaktiv elementga (tugma, havola, karta) <code class="inline">hover:</code> va <code class="inline">transition</code> qo'shing.</li>
+        <li>Kartochka uchun <code class="inline">hover:-translate-y-1 hover:shadow-lg</code>, tugma uchun <code class="inline">active:scale-95</code> — oddiy va tushunarli juftliklar.</li>
+        <li>Davomiylik <code class="inline">duration-150</code>…<code class="inline">duration-300</code> oralig'ida bo'lsin.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><code class="inline">focus:outline-none</code> yozgan har joyda albatta <code class="inline">focus:ring-*</code> bilan almashtiring.</li>
+        <li><code class="inline">dark:</code> qo'shganda fon, matn va chegara rangini birga o'zgartiring.</li>
+        <li><code class="inline">animate-*</code> ni tejab ishlating, <code class="inline">motion-reduce:</code> ni unutmang.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">Keyingi darsga to'g'ridan-to'g'ri tayyorgarlik</span>
+    <p>14-modulda haqiqiy Figma dizaynini noldan, bosqichma-bosqich, to'liq Tailwind sahifasiga aylantirasiz — 09–13-modullarda o'rgangan hamma narsa (spacing, rang, layout, responsive, hover va animatsiya) aynan o'sha loyihada ishlatiladi.</p>
+  </div>
+</section>
+
+<!-- ===== 14 ===== -->
+<section class="slide">
+  <span class="eyebrow">Amaliy vazifa</span>
+  <h2>Uyga vazifa: jonli komponentlar to'plami</h2>
+
+  <div class="task">
+    <h4><span class="n">1</span> Interaktiv komponentlar</h4>
+    <ol>
+      <li>12-darsdagi sahifangizni (yoki yangi fayl) oching.</li>
+      <li>Kamida 2 xil tugma yasang. Har birida <code class="inline">hover:</code>, <code class="inline">active:scale-95</code>, <code class="inline">focus:ring-*</code> va <code class="inline">transition</code> bo'lsin.</li>
+      <li>Kartochkalarga <code class="inline">hover:-translate-y-1 hover:shadow-lg transition</code> qo'shing.</li>
+      <li>Bitta formada 2 ta input yasang: <code class="inline">focus:border-*</code> va <code class="inline">focus:ring-*</code> bilan.</li>
+      <li>Loading belgisi (<code class="inline">animate-spin</code>) yoki skelet (<code class="inline">animate-pulse</code>) qo'shing.</li>
+    </ol>
+  </div>
+
+  <div class="task">
+    <h4><span class="n">2</span> Dark mode</h4>
+    <ol>
+      <li>Butun sahifaga <code class="inline">dark:</code> variantlarini qo'shing: sahifa foni, kartochka foni, sarlavha va matn ranglari, chegara.</li>
+      <li>DevTools'da <code class="inline">prefers-color-scheme: dark</code> ni yoqib, har bir blok o'qilishini tekshiring va ikkala rejimdan skrinshot oling.</li>
+    </ol>
+    <div class="crit">
+      <b>Baholash mezoni:</b> barcha interaktiv elementlarda <code class="inline">hover:</code> va <code class="inline">transition</code> mavjud · <code class="inline">focus:outline-none</code> bor joyda <code class="inline">focus:ring-*</code> ham bor · kamida bitta <code class="inline">animate-*</code> · hamma <code class="inline">bg-*</code> ga mos <code class="inline">dark:bg-*</code> va <code class="inline">dark:text-*</code> berilgan · qorong'i rejimda hech bir matn o'qilmay qolmagan · sahifa 12-moduldagi kabi responsive bo'lib qolgan.
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-t">Qanday tekshirish kerak</span>
+    <p>Sichqonchani har bir elementga olib boring, <kbd>Tab</kbd> tugmasi bilan butun sahifani yurib chiqing — har bir element ustida aniq ko'rinadigan fokus belgisi bo'lishi kerak.</p>
+  </div>
+</section>
+
+<!-- ===== 15 ===== -->
+<section class="slide">
+  <span class="eyebrow">Yakun</span>
+  <h2>Xulosa va o'z-o'zini tekshirish</h2>
+
+  <div class="recap">
+    <div><b>Holat prefikslari</b><code>hover:</code> / <code>focus:</code> / <code>active:</code> — foydalanuvchi harakatiga javob.</div>
+    <div><b>Transition</b><code>transition</code> + <code>duration-200</code> bilan o'zgarish silliq bo'ladi; <code>transition</code> prefikssiz yoziladi.</div>
+    <div><b>Transform</b><code>hover:scale-105</code>, <code>active:scale-95</code>, <code>hover:-translate-y-1</code> — kattalashish va siljish.</div>
+    <div><b>Animate</b><code>animate-spin</code> / <code>pulse</code> / <code>bounce</code> — tayyor, takrorlanuvchi animatsiyalar; tejab ishlating.</div>
+    <div><b>Dark Mode</b><code>dark:</code> — fon, matn va chegara rangini juft holda o'zgartirasiz.</div>
+    <div><b>Fokus — ko'rinmas qilmang</b><code>focus:outline-none</code> yolg'iz emas, har doim <code>focus:ring-*</code> bilan birga.</div>
+  </div>
+
+  <h3 style="margin-top:30px">Savol-javob</h3>
+  <div class="quiz">
+    <div class="q">
+      <p>1. <code class="inline">hover:bg-blue-700</code> yozilgan, lekin rang sakrab o'zgaryapti. Nima qo'shish kerak?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Elementning o'ziga prefikssiz <code>transition</code> (kerak bo'lsa <code>duration-200</code>) class'ini qo'shish kerak. Usiz brauzer o'zgarishni silliqlamaydi.</div>
+    </div>
+    <div class="q">
+      <p>2. <code class="inline">focus:outline-none</code>ni yolg'iz ishlatish nega xato hisoblanadi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Bu standart brauzer fokus chizig'ini butunlay olib tashlaydi. Agar o'rniga <code>focus:ring-*</code> yoki <code>focus:border-*</code> qo'yilmasa, klaviatura bilan (<kbd>Tab</kbd>) yurayotgan foydalanuvchi qaysi elementda turganini umuman ko'ra olmaydi.</div>
+    </div>
+    <div class="q">
+      <p>3. <code class="inline">transition</code> va <code class="inline">animate-*</code> farqi nimada?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans"><code>transition</code> — bir holatdan boshqasiga (masalan hover'da) silliq o'tish; foydalanuvchi harakat qilganda ishlaydi. <code>animate-*</code> esa o'zi takrorlanib turadigan tayyor animatsiya (spin, pulse, bounce).</div>
+    </div>
+    <div class="q">
+      <p>4. <code class="inline">dark:bg-gray-900</code> qo'shganda yana qaysi class'ni albatta qo'shish kerak?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Mos <code>dark:text-*</code> class'ini (masalan <code>dark:text-gray-100</code>). Fon va matn rangi har doim juft holda o'zgartirilishi kerak, aks holda qorong'i fonda to'q matn o'qilmay qoladi.</div>
+    </div>
+    <div class="q">
+      <p>5. Dark rejim qaysi sozlamaga qarab yoqiladi va uni qanday sinab ko'ramiz?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Standart holatda brauzerning tizim sozlamasiga (<code>prefers-color-scheme</code>) qarab. Sinash uchun kompyuterning rejimini almashtirish yoki DevTools'ning Rendering bo'limida <code>prefers-color-scheme: dark</code> ni emulyatsiya qilish kifoya.</div>
+    </div>
+  </div>
+
+  <div class="lesson-jump">
+    <a href="../12-tailwind-responsive/index.html"><b>Oldingi modul</b><span>← 12-modul: Tailwind CSS — mobile-first responsive</span></a>
+    <a href="../14-figma-tailwind/index.html"><b>Keyingi modul</b><span>14-modul: Figma yordamida to'g'ri tartibda sayt tayyorlash →</span></a>
+  </div>
+</section>
+
+</main>
+
+<div class="deck-nav">
+  <button data-prev type="button" title="Oldingi (←)">‹</button>
+  <span class="hint">← → varaqlash · <kbd>O</kbd> ro'yxat · <kbd>F</kbd> to'liq ekran</span>
+  <button data-next type="button" title="Keyingi (→)">›</button>
+</div>
+
+<div class="deck-overview"><h3>Slaydlar ro'yxati</h3><div class="ov-grid"></div></div>
+
+<script src="../assets/js/deck.js"></script>
+</body>
+</html>

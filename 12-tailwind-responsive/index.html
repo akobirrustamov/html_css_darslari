@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-modul · Tailwind CSS: mobile-first responsive</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="deck" data-lesson="14">
+
+<div class="deck-bar">
+  <a class="home" href="../index.html">← Kurs</a>
+  <span class="title">12-modul · Tailwind CSS: mobile-first responsive</span>
+  <span class="spacer"></span>
+  <div class="deck-tools">
+    <button class="tool" data-overview type="button" title="Slaydlar ro'yxati (O)">☰</button>
+    <button class="tool" data-theme-toggle type="button" title="Mavzu">☾</button>
+    <span class="counter">1 / 16</span>
+  </div>
+</div>
+<div class="deck-progress"></div>
+
+<main class="deck-stage">
+
+<!-- ===== 1 ===== -->
+<section class="slide cover">
+  <div class="lesson-no">12-modul</div>
+  <h1>Tailwind CSS:<br>mobile-first responsive</h1>
+  <p>Hozir internetdan foydalanuvchilarning katta qismi telefondan kiradi. Shuning uchun zamonaviy sayt avval <b>telefon</b> uchun, keyin planshet va kompyuter uchun quriladi. Bugun shu yondashuvni — <b>mobile-first</b> — Tailwind'ning <code class="inline">sm:</code> <code class="inline">md:</code> <code class="inline">lg:</code> <code class="inline">xl:</code> prefikslari bilan o'rganamiz.</p>
+  <div class="cover-plan">
+    <div><b>Reja 1</b>Mobile-first nima va nega — viewport va breakpoint'lar</div>
+    <div><b>Reja 2</b>Prefikslar: <code class="inline">sm:</code>, <code class="inline">md:</code>, <code class="inline">lg:</code>, <code class="inline">xl:</code> — to'g'ri yozish tartibi</div>
+    <div><b>Reja 3</b>Responsive navbar va kartochkalar to'ri</div>
+    <div><b>Reja 4</b>DevTools bilan 375 / 768 / 1280 da tekshirish</div>
+    <div><b>Amaliyot</b>Jonli responsive sahifa va uyga vazifa</div>
+  </div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section class="slide">
+  <span class="eyebrow">Maqsad</span>
+  <h2>Dars oxirida siz nima qila olasiz</h2>
+  <p class="big">Dars oxirida siz istalgan sahifani avval telefon uchun yozib, so'ng planshet va kompyuterga bosqichma-bosqich moslashtira olasiz: <b>sarlavha o'lchami</b>, <b>ustunlar soni</b> va <b>navbar</b> ekranga qarab o'zgaradi — alohida CSS faylsiz.</p>
+  <div class="cardset">
+    <div class="card">
+      <span class="ico">📱</span>
+      <h4>Avval mobil</h4>
+      <p>Prefikssiz yozilgan classlar — bu telefon uchun asosiy ko'rinish. Dizaynni eng kichik ekrandan boshlaysiz.</p>
+    </div>
+    <div class="card">
+      <span class="ico">📈</span>
+      <h4>Keyin kattalashtirish</h4>
+      <p><code class="inline">sm:</code> → <code class="inline">md:</code> → <code class="inline">lg:</code> → <code class="inline">xl:</code> bilan faqat o'zgarishi kerak bo'lgan joyni o'zgartirasiz.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🧭</span>
+      <h4>Responsive navbar</h4>
+      <p><code class="inline">hidden md:flex</code> va <code class="inline">md:hidden</code> bilan telefonda ☰ tugma, kompyuterda to'liq menyu.</p>
+    </div>
+    <div class="card">
+      <span class="ico">🔍</span>
+      <h4>Tekshirish</h4>
+      <p>DevTools'dagi Device Toolbar bilan 375, 768 va 1280px da natijani ko'rib, xatoni topasiz.</p>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">11-modulning davomi</span>
+    <p>Bugun 11-moduldagi <code class="inline">flex</code> va <code class="inline">grid</code> classlarini ekranga qarab o'zgartiramiz: masalan <code class="inline">flex-col</code> mobilda, <code class="inline">md:flex-row</code> kattaroq ekranda.</p>
+  </div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 1 · Nazariya</span>
+  <h2>Mobile-first nima va nega kerak</h2>
+  <p><b>Mobile-first</b> — dizaynni avval eng kichik ekran (telefon) uchun yozib, keyin ekran kattalashgan sari qo'shimcha qoidalar qo'shish tamoyili. Eski usul — <b>desktop-first</b> — aksincha: avval katta ekran, keyin uni kichraytirib "tuzatish". Mobile-first soddaroq, chunki telefon ekranida joy kam, shuning uchun faqat eng muhimi qoladi; keyin joy ko'paygan sari element qo'shib borasiz.</p>
+
+  <div class="vs">
+    <div class="no">
+      <div class="vs-h">Desktop-first — murakkab</div>
+      <p>Avval 3 ustunli katta dizayn, keyin telefon uchun hammasini bekor qilish va qayta yozish kerak. Ko'p "tuzatish" qoidalari yig'iladi.</p>
+    </div>
+    <div class="ok">
+      <div class="vs-h">Mobile-first — sodda</div>
+      <p>Avval 1 ustun (telefon), keyin "ekran kengaysa, 2 ustun, undan keyin 3 ustun". Har bir qadam bitta prefiks.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:22px">Muhim: viewport meta tegi</h3>
+  <p>Telefonda responsive ishlashi uchun har bir sahifaning <code class="inline">&lt;head&gt;</code> ida shu teg bo'lishi shart. Usiz telefon sahifani kompyuter kengligida (taxminan 980px) ko'rsatib, so'ng kichraytirib qo'yadi — <code class="inline">sm:</code> / <code class="inline">md:</code> hech qachon ishlamaydi.</p>
+<pre class="code" data-lang="html" data-label="index.html"><code>&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+</section>
+
+<!-- ===== 4 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 1 · Breakpoint'lar</span>
+  <h2>Responsive prefikslar: <code class="inline">sm:</code> <code class="inline">md:</code> <code class="inline">lg:</code> <code class="inline">xl:</code></h2>
+  <p>Sof CSS'da <code class="inline">@media (min-width: 768px) { ... }</code> deb yozilgan qoida Tailwind'da alohida qavs va faylsiz, to'g'ridan-to'g'ri elementning o'ziga <b>prefiks</b> sifatida yoziladi.</p>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Prefiks</th><th>Minimal kenglik</th><th>Odatda mos qurilma</th></tr>
+      <tr><td><i>(prefikssiz)</i></td><td>0px dan boshlab — <b>hamma ekran</b></td><td>Telefon (asosiy, boshlang'ich holat)</td></tr>
+      <tr><td><code>sm:</code></td><td>640px va undan katta</td><td>Katta telefon (gorizontal)</td></tr>
+      <tr><td><code>md:</code></td><td>768px va undan katta</td><td>Planshet</td></tr>
+      <tr><td><code>lg:</code></td><td>1024px va undan katta</td><td>Kichik noutbuk</td></tr>
+      <tr><td><code>xl:</code></td><td>1280px va undan katta</td><td>Katta monitor</td></tr>
+    </table>
+  </div>
+
+  <div class="note warn">
+    <span class="note-t">Eng ko'p adashiladigan tushuncha</span>
+    <p><code class="inline">md:</code> — "faqat planshetda" degani <b>emas</b>. U "768px <b>va undan katta</b> hamma ekranda" degani. Ya'ni <code class="inline">md:flex-row</code> noutbukda ham, monitorda ham ishlaydi. Shuning uchun har bir kattaroq breakpoint'da faqat <b>o'zgarayotgan</b> narsani yozasiz.</p>
+  </div>
+</section>
+
+<!-- ===== 5 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Solishtirish</span>
+  <h2>Sof CSS: <code class="inline">@media</code> vs Tailwind: bitta prefiks</h2>
+  <p>Bir xil natijaga erishish uchun sof CSS'da kamida 3–4 qator kerak: alohida class, alohida <code class="inline">@media</code> qoidasi, alohida selector. Tailwind'da esa bitta so'z yetarli.</p>
+
+  <div class="vs">
+    <div class="no">
+      <div class="vs-h">Sof CSS (4 qator)</div>
+<pre class="code" data-lang="css" data-label="style.css"><code>.baner { flex-direction: column; }
+
+@media (min-width: 768px) {
+  .baner { flex-direction: row; }
+}</code></pre>
+    </div>
+    <div class="ok">
+      <div class="vs-h">Tailwind (bitta so'z)</div>
+<pre class="code" data-lang="html" data-label="index.html"><code>&lt;div class="flex flex-col md:flex-row gap-4"&gt;
+  &lt;div class="flex-1 bg-gray-100 p-4 rounded-lg"&gt;Chap qism&lt;/div&gt;
+  &lt;div class="flex-1 bg-gray-100 p-4 rounded-lg"&gt;O'ng qism&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p style="margin-top:10px">Alohida CSS fayl yo'q, alohida qavs yo'q — <code class="inline">md:flex-row</code> o'zi barchasini bajaradi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Amaliy kod</span>
+  <h2>Sarlavha o'lchamini ekranga qarab o'stirish</h2>
+  <p>Bir nechta prefiksni ketma-ket zanjir qilib yozish mumkin — har biri o'zidan oldingi qiymatni faqat o'z breakpoint'idan boshlab bekor qiladi.</p>
+
+<pre class="code" data-lang="html" data-label="index.html"><code>&lt;h1 class="text-2xl md:text-4xl lg:text-5xl font-bold"&gt;
+  Sarlavha
+&lt;/h1&gt;
+
+&lt;!-- Telefonda (prefikssiz):    text-2xl → 24px
+     768px dan boshlab (md:):   text-4xl → 36px
+     1024px dan boshlab (lg:):  text-5xl → 48px --&gt;</code></pre>
+
+  <div class="cols">
+    <div>
+      <h3>Nima uchun ishlaydi</h3>
+      <p>1024px kenglikda <code class="inline">md:text-4xl</code> ham, <code class="inline">lg:text-5xl</code> ham "to'g'ri" bo'lib qoladi — lekin kengroq breakpoint (<code class="inline">lg:</code>) g'olib chiqadi, chunki u CSS'da keyinroq keladi.</p>
+    </div>
+    <div>
+      <h3>Har qanday utility'ga qo'llanadi</h3>
+      <p><code class="inline">md:</code>, <code class="inline">lg:</code> kabi prefikslar faqat shriftga emas — <code class="inline">padding</code>, <code class="inline">width</code>, <code class="inline">grid-cols-*</code>, <code class="inline">hidden</code>/<code class="inline">flex</code> kabi deyarli barcha Tailwind class'lariga qo'shilishi mumkin: <code class="inline">p-4 md:p-8</code>, <code class="inline">w-full md:w-1/2</code>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 2 · Ish tartibi</span>
+  <h2>Mobile-first ish tartibi: 4 qadam</h2>
+  <p>Har qanday komponentni (kartochka, navbar, hero) quyidagi ketma-ketlikda yozing — shunda responsive'ni o'ylab o'tirmasdan ham to'g'ri chiqadi.</p>
+
+  <div class="task">
+    <h4><span class="n">1</span> Faqat telefon uchun yozing</h4>
+    <ol>
+      <li>Hech qanday prefikssiz. Hamma narsa bir ustunda, ustma-ust: <code class="inline">flex flex-col gap-4</code>.</li>
+      <li>DevTools'ni 375px ga qo'ying — shu holat tayyor bo'lguncha kattaroq ekranga o'tmang.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h4><span class="n">2</span> Ekranni asta kengaytiring</h4>
+    <ol>
+      <li>Oynani sekin kattalashtirib, dizayn "bo'sh" yoki "cho'zilib ketgan" ko'rina boshlagan joyni toping.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h4><span class="n">3</span> Shu joyga prefiks qo'shing</h4>
+    <ol>
+      <li>Masalan 768px da: <code class="inline">flex flex-col <b>md:flex-row</b> gap-4</code>.</li>
+      <li>Faqat o'zgargan qismni yozing — qolgani avtomatik meros bo'ladi.</li>
+    </ol>
+  </div>
+  <div class="task">
+    <h4><span class="n">4</span> Keyingi breakpoint'ga o'ting</h4>
+    <ol>
+      <li>1024px va 1280px da ham shuni takrorlang: <code class="inline">lg:</code>, kerak bo'lsa <code class="inline">xl:</code>.</li>
+    </ol>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Esda tuting</span>
+    <p>Hamma ekran uchun bir xil bo'lgan qiymat (masalan rang yoki <code class="inline">rounded-xl</code>) prefikssiz qoladi. Prefiks faqat <b>o'zgaradigan</b> joyga yoziladi.</p>
+  </div>
+</section>
+
+<!-- ===== 8 ===== -->
+<section class="slide">
+  <span class="eyebrow">Xato</span>
+  <h2>Talabalar ko'p adashadigan joy</h2>
+  <p>Prefikslarni noto'g'ri tartibda yoki chala yozishadi — masalan faqat <code class="inline">lg:</code> yozib, <code class="inline">md:</code>ni unutib qo'yishadi, yoki telefon uchun prefiks yozishga urinishadi.</p>
+
+  <div class="vs">
+    <div class="no">
+      <div class="vs-h">Noto'g'ri — md: unutilgan</div>
+<pre class="code" data-lang="html"><code>&lt;div class="flex flex-col lg:flex-row"&gt;
+  ...
+&lt;/div&gt;
+
+&lt;!-- 768px–1024px oralig'ida (planshet)
+     dizayn hali ham vertikal —
+     "sinib" qolgandek ko'rinadi --&gt;</code></pre>
+    </div>
+    <div class="ok">
+      <div class="vs-h">To'g'ri — mobile-first ketma-ketlik</div>
+<pre class="code" data-lang="html"><code>&lt;div class="flex flex-col md:flex-row"&gt;
+  ...
+&lt;/div&gt;
+
+&lt;!-- Avval prefikssiz (telefon),
+     keyin sm: → md: → lg: qo'shib borasiz --&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="vs" style="margin-top:14px">
+    <div class="no">
+      <div class="vs-h">Noto'g'ri — "mobil uchun" prefiks</div>
+<pre class="code" data-lang="html"><code>&lt;p class="sm:text-sm md:text-lg"&gt;
+  Matn
+&lt;/p&gt;
+
+&lt;!-- 640px dan kichik ekranda
+     text-sm umuman qo'llanmaydi --&gt;</code></pre>
+    </div>
+    <div class="ok">
+      <div class="vs-h">To'g'ri — telefon qiymati prefikssiz</div>
+<pre class="code" data-lang="html"><code>&lt;p class="text-sm md:text-lg"&gt;
+  Matn
+&lt;/p&gt;
+
+&lt;!-- text-sm — telefon,
+     md:text-lg — planshetdan boshlab --&gt;</code></pre>
+    </div>
+  </div>
+
+  <div class="note bad">
+    <span class="note-t">Qoida</span>
+    <p><code class="inline">sm:</code> "telefon" degani emas — u 640px <b>dan katta</b> degani. Telefon uchun qiymat har doim <b>prefikssiz</b> yoziladi. 768–1024px oralig'ida ham foydalanuvchi bor — uni unutsangiz, aynan o'sha diapazonda dizayn buzilib qoladi.</p>
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 3 · Komponent</span>
+  <h2>Responsive kartochkalar to'ri</h2>
+  <p>Eng ko'p uchraydigan naqsh: telefonda 1 ustun, <code class="inline">sm:</code>da 2 ustun, <code class="inline">lg:</code>da 3 ustun. 11-moduldagi <code class="inline">grid-cols-*</code> shu yerda prefiks bilan birlashadi. Haqiqiy ikonka rasmlaridan (<code class="inline">icon-1.png</code>–<code class="inline">icon-4.png</code>) foydalanamiz.</p>
+
+<pre class="code" data-lang="html" data-label="cards.html"><code>&lt;div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"&gt;
+
+  &lt;div class="p-6 rounded-xl border border-gray-200 bg-white shadow-sm"&gt;
+    &lt;img src="images/icon-1.png" alt="" class="h-10 mb-4"&gt;
+    &lt;h3 class="font-semibold text-gray-900 mb-2"&gt;
+      Tezkor ishga tushirish
+    &lt;/h3&gt;
+    &lt;p class="text-sm text-gray-500"&gt;
+      Bir marta sozlab, istalgan loyihada qayta ishlating.
+    &lt;/p&gt;
+  &lt;/div&gt;
+  &lt;!-- icon-2, icon-3 bilan xuddi shu struktura takrorlanadi --&gt;
+
+&lt;/div&gt;</code></pre>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Ekran</th><th>Ustunlar</th><th>Qaysi class ishlaydi</th></tr>
+      <tr><td>375px (telefon)</td><td>1</td><td><code>grid-cols-1</code></td></tr>
+      <tr><td>640–1023px</td><td>2</td><td><code>sm:grid-cols-2</code></td></tr>
+      <tr><td>1024px va katta</td><td>3</td><td><code>lg:grid-cols-3</code></td></tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="note-t">Diqqat qiling</span>
+    <p>Bu yerda <code class="inline">md:</code> yo'q — va bu normal. Hamma breakpoint'ni yozish shart emas: faqat dizayn o'zgaradigan nuqtalarga prefiks qo'yiladi. <code class="inline">sm:</code> qiymati 1023px gacha davom etadi.</p>
+  </div>
+</section>
+
+<!-- ===== 10 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 3 · Navbar</span>
+  <h2>Responsive navbar: <code class="inline">hidden md:flex</code> + <code class="inline">md:hidden</code></h2>
+  <p>Telefonda menyu uchun joy yo'q, shuning uchun to'liq menyu yashirinib, o'rniga ☰ ("burger") tugma ko'rinadi. Planshetdan boshlab esa aksincha. Buning uchun ikki juft class kerak.</p>
+
+<pre class="code" data-lang="html" data-label="navbar.html"><code>&lt;header class="flex items-center justify-between px-6 py-4 border-b border-gray-100"&gt;
+  &lt;img src="images/logo.png" alt="Logo" class="h-6"&gt;
+
+  &lt;!-- To'liq menyu: telefonda yashirin, md dan boshlab ko'rinadi --&gt;
+  &lt;nav class="hidden md:flex items-center gap-8 text-sm text-gray-600"&gt;
+    &lt;a href="#"&gt;Mahsulot&lt;/a&gt;
+    &lt;a href="#"&gt;Narxlar&lt;/a&gt;
+    &lt;a href="#"&gt;Sharhlar&lt;/a&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- Burger: telefonda ko'rinadi, md dan boshlab yashirin --&gt;
+  &lt;button class="md:hidden text-2xl"&gt;☰&lt;/button&gt;
+&lt;/header&gt;</code></pre>
+
+  <div class="cols">
+    <div>
+      <h3><code class="inline">hidden md:flex</code></h3>
+      <p>Telefonda <code class="inline">display: none</code>. 768px dan boshlab <code class="inline">display: flex</code> bo'lib, menyu ko'rinadi.</p>
+    </div>
+    <div>
+      <h3><code class="inline">md:hidden</code></h3>
+      <p>Telefonda hech narsa yozilmagan (ko'rinadi). 768px dan boshlab <code class="inline">display: none</code>: burger yo'qoladi.</p>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <span class="note-t">Talabalar ko'p adashadigan joy</span>
+    <p><code class="inline">hidden md:flex</code> qo'yib, burger tugmani qo'shishni unutishadi — natijada telefonda menyu umuman ko'rinmaydi. Ikkala juftlik doim birga bo'lishi kerak. (Burger bosilganda menyuning ochilishi JavaScript talab qiladi — bu kursning keyingi bosqichi.)</p>
+  </div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section class="slide">
+  <span class="eyebrow">Jonli mashq</span>
+  <h2>Sinab ko'ring: responsive sahifa</h2>
+  <p>Pastda haqiqiy logotip, navbar, hero va uchta kartochka bilan to'liq responsive sahifa jonli ishlaydi. Natija oynasining kengligini o'zgartirib (brauzerni toraytirib-kattalashtirib) breakpoint'lar qanday ishlashini kuzating.</p>
+
+  <div class="live">
+    <div class="live-head">
+      <span class="dot"></span> demo.html
+      <span class="sp"></span>
+      <button class="live-reset" type="button">↺ Qayta</button>
+    </div>
+    <div class="live-body">
+      <div class="live-editor">
+<textarea spellcheck="false">
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-white">
+
+<header class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+  <img src="images/logo.png" alt="Logo" class="h-6">
+
+  <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+    <a href="#">Mahsulot</a>
+    <a href="#">Narxlar</a>
+    <a href="#">Sharhlar</a>
+  </nav>
+
+  <button class="hidden md:inline-flex bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg">
+    Ro'yxatdan o'tish
+  </button>
+
+  <button class="md:hidden text-2xl text-gray-700">☰</button>
+</header>
+
+<section class="max-w-5xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center gap-8">
+  <div class="text-center md:text-left">
+    <h1 class="text-2xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight">
+      Ekranga moslashadigan sahifa
+    </h1>
+    <p class="mt-4 text-gray-500 md:text-lg">
+      Telefonda matn va rasm ustma-ust, planshetdan boshlab yonma-yon turadi.
+    </p>
+    <button class="mt-6 bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg">Boshlash</button>
+  </div>
+  <img src="images/hero.png" alt="Hero" class="w-full max-w-xs md:max-w-sm">
+</section>
+
+<section class="max-w-5xl mx-auto px-6 pb-12">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="p-6 rounded-xl border border-gray-200 shadow-sm">
+      <img src="images/icon-1.png" alt="" class="h-10 mb-4">
+      <h3 class="font-semibold text-gray-900 mb-2">Tezkor ishga tushirish</h3>
+      <p class="text-sm text-gray-500">Bir marta sozlab, istalgan loyihada qayta ishlating.</p>
+    </div>
+    <div class="p-6 rounded-xl border border-gray-200 shadow-sm">
+      <img src="images/icon-2.png" alt="" class="h-10 mb-4">
+      <h3 class="font-semibold text-gray-900 mb-2">Xavfsiz</h3>
+      <p class="text-sm text-gray-500">Ma'lumotlaringiz himoyalangan holda saqlanadi.</p>
+    </div>
+    <div class="p-6 rounded-xl border border-gray-200 shadow-sm">
+      <img src="images/icon-3.png" alt="" class="h-10 mb-4">
+      <h3 class="font-semibold text-gray-900 mb-2">Qulay narx</h3>
+      <p class="text-sm text-gray-500">Har qanday byudjetga mos tariflar mavjud.</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
+</textarea>
+      </div>
+      <div class="live-preview"><iframe title="Natija"></iframe></div>
+    </div>
+  </div>
+
+  <div class="note tip">
+    <span class="note-t">Shuni sinab ko'ring</span>
+    <p>Brauzerni toraytiring — 768px'dan pastda menyu va tugma yashirinib, o'rniga <code class="inline">☰</code> chiqadi; hero matn va rasm ustma-ust tushadi. Keyin <code class="inline">md:flex-row</code>ni <code class="inline">lg:flex-row</code>ga o'zgartirib, yonma-yon joylashuv qaysi kenglikdan boshlanishini kuzating.</p>
+  </div>
+</section>
+
+<!-- ===== 12 ===== -->
+<section class="slide">
+  <span class="eyebrow">Reja 4 · Tekshiruv</span>
+  <h2>DevTools bilan tekshirish — 375 / 768 / 1280</h2>
+  <p>"Ishlayapti" deyish uchun kamida uchta kenglikda ko'rib chiqing. Tekshirishni kodni yozish bilan birga qiling, oxirida emas.</p>
+
+  <div class="task">
+    <h4><span class="n">1</span> Device Toolbar'ni oching</h4>
+    <ol>
+      <li>Sahifada <kbd>F12</kbd> bosing, so'ng <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> (Mac'da <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) — qurilma rejimi yoqiladi.</li>
+      <li>Yuqoridagi kenglik maydoniga qiymat yozing yoki "Responsive" rejimida chetidan sudrab o'zgartiring.</li>
+    </ol>
+  </div>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th>Kenglik</th><th>Nimani tekshirasiz</th></tr>
+      <tr><td><b>375px</b> (telefon)</td><td>Hamma narsa bir ustunda, matn sig'adi, gorizontal skroll yo'q, tugmalar bosishga qulay</td></tr>
+      <tr><td><b>768px</b> (planshet)</td><td>Navbar to'liq menyuga o'tdi, kartochkalar 2 ustun, hero yonma-yon</td></tr>
+      <tr><td><b>1280px</b> (kompyuter)</td><td>Kontent <code>max-w-*</code> bilan cho'zilib ketmaydi, 3 ustun, bo'sh joylar muvozanatli</td></tr>
+    </table>
+  </div>
+
+  <div class="note">
+    <span class="note-t">"Sinadigan" nuqtalarni ham ko'ring</span>
+    <p>Faqat uchta qiymatni emas, oraliqlarni ham sinang: 640px, 767px, 1023px. Aksariyat xatolar breakpoint chegarasiga yaqin joylarda chiqadi — masalan 800px da navbar o'zini qanday tutishini ko'ring.</p>
+  </div>
+</section>
+
+<!-- ===== 13 ===== -->
+<section class="slide">
+  <span class="eyebrow">Xatolar</span>
+  <h2>Umumiy xatolar — bir joyda</h2>
+
+  <div class="tbl-scroll">
+    <table class="tbl">
+      <tr><th style="width:26%">Xato</th><th style="width:37%">Nima bo'ladi</th><th>Yechim</th></tr>
+      <tr>
+        <td><b>Viewport meta tegini unutish</b></td>
+        <td>Telefonda sahifa "kichraytirilgan kompyuter" ko'rinishida chiqadi, <code>md:</code> ishlamaydi</td>
+        <td><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> ni <code>&lt;head&gt;</code> ga qo'shing</td>
+      </tr>
+      <tr>
+        <td><b>Prefiks tartibini buzish</b></td>
+        <td>Faqat <code>lg:</code> yozib <code>md:</code>ni unutish — 768–1024px oralig'ida dizayn "sinadi"</td>
+        <td>Har doim mobile-first ketma-ketlikda yozing: prefikssiz → <code>sm:</code> → <code>md:</code> → <code>lg:</code></td>
+      </tr>
+      <tr>
+        <td><b>Telefon qiymatini <code>sm:</code> ga yozish</b></td>
+        <td>640px dan kichik ekranda class umuman qo'llanmaydi</td>
+        <td>Telefon uchun qiymat prefikssiz yoziladi</td>
+      </tr>
+      <tr>
+        <td><b>Mobil menyuni yashirib, ochish tugmasini unutish</b></td>
+        <td><code>hidden md:flex</code> qo'yilgan, lekin burger (<code>☰</code>) tugmasi qo'shilmagan — telefonda menyu ko'rinmaydi</td>
+        <td><code>hidden md:flex</code> bilan birga <code>md:hidden</code> burger tugmasini ham qo'shing</td>
+      </tr>
+      <tr>
+        <td><b>Qattiq o'lcham (<code>w-[600px]</code>, <code>w-96</code>) berib qo'yish</b></td>
+        <td>Telefonda element ekrandan chiqib ketadi, gorizontal skroll paydo bo'ladi</td>
+        <td><code>w-full max-w-md</code> kabi moslashuvchan qiymat ishlating</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- ===== 14 ===== -->
+<section class="slide">
+  <span class="eyebrow">Best practice</span>
+  <h2>Yaxshi amaliyot — qisqacha</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Har doim mobile-first fikrlang: avval prefikssiz (telefon) qiymatni yozing, keyin <code class="inline">sm:</code> → <code class="inline">md:</code> → <code class="inline">lg:</code> qo'shib boring.</li>
+        <li>Faqat o'zgaradigan qiymatga prefiks yozing — takroriy classlar kodni uzaytiradi.</li>
+        <li>Mobil menyu uchun <code class="inline">hidden md:flex</code> + <code class="inline">md:hidden</code> juftligini birga ishlating.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>Rasmlarga <code class="inline">w-full</code> yoki <code class="inline">max-w-*</code> bering, qattiq piksel o'lchamdan qoching.</li>
+        <li>Bo'limni <code class="inline">max-w-* mx-auto px-6</code> bilan o'rab, katta ekranda kontent cho'zilishini cheklang.</li>
+        <li>DevTools'da (01-modul) 375, 768 va 1280px da tekshirmasdan "tayyor" demang.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note tip">
+    <span class="note-t">Keyingi darsga tayyorgarlik</span>
+    <p>13-modulda sahifaga "jon" kiritamiz: <code class="inline">hover:</code>, <code class="inline">focus:</code>, <code class="inline">active:</code> holatlari, <code class="inline">transition</code>, <code class="inline">transform</code>, <code class="inline">animate-*</code> va qorong'i rejim (<code class="inline">dark:</code>). Bugungi responsive bilimingiz u yerda ham qo'l keladi: <code class="inline">md:hover:...</code> kabi birlashtirish mumkin.</p>
+  </div>
+</section>
+
+<!-- ===== 15 ===== -->
+<section class="slide">
+  <span class="eyebrow">Amaliy vazifa</span>
+  <h2>Uyga vazifa</h2>
+
+  <div class="task">
+    <h4><span class="n">1</span> To'liq moslashuvchi (responsive) landing page qismini tayyorlash</h4>
+    <ol>
+      <li>11-darsda yaratgan navbar, hero va kartochkalar to'rini oling (yoki yangidan yozing).</li>
+      <li>Avval faqat <b>telefon</b> uchun yozing: hamma narsa bir ustunda, <code class="inline">flex-col</code>.</li>
+      <li>Navbar: telefonda faqat logo va <code class="inline">☰</code>, <code class="inline">md:</code>dan boshlab to'liq menyu va tugma (<code class="inline">hidden md:flex</code> + <code class="inline">md:hidden</code>).</li>
+      <li>Hero: sarlavha o'lchamini <code class="inline">text-2xl md:text-4xl lg:text-5xl</code> qilib o'stiring; matn va rasm telefonda ustma-ust, <code class="inline">md:flex-row</code> bilan yonma-yon bo'lsin.</li>
+      <li>Kartalar to'ri: telefonda 1 ustun, <code class="inline">sm:</code>da 2 ustun, <code class="inline">lg:</code>da 3 ustun.</li>
+      <li><code class="inline">&lt;head&gt;</code> da viewport meta tegi bo'lsin.</li>
+    </ol>
+    <div class="crit">
+      <b>Baholash mezoni:</b> viewport meta tegi mavjud · kamida 3 xil elementda responsive prefiks (<code class="inline">sm:</code>/<code class="inline">md:</code>/<code class="inline">lg:</code>) ishlatilgan · mobile-first tartib buzilmagan (telefon qiymati prefikssiz) · navbar telefonda ☰ ga o'tadi · 375, 768, 1280px da gorizontal skroll va siqilib qolgan matn yo'q.
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="note-t">Qanday tekshirish kerak</span>
+    <p>DevTools'dagi "Toggle device toolbar" bilan 375, 768 va 1280px da sahifani ko'rib chiqing va har bir kenglikdan skrinshot oling — ularni topshiriq bilan birga yuboring.</p>
+  </div>
+</section>
+
+<!-- ===== 16 ===== -->
+<section class="slide">
+  <span class="eyebrow">Yakun</span>
+  <h2>Xulosa va o'z-o'zini tekshirish</h2>
+
+  <div class="recap">
+    <div><b>Mobile-first</b>Avval telefon uchun (prefikssiz), keyin <code>sm:</code> → <code>md:</code> → <code>lg:</code> bilan kengaytirasiz.</div>
+    <div><b>Prefiks "dan katta" degani</b><code>md:</code> — 768px <b>va undan katta</b> hamma ekranda ishlaydi, faqat planshetda emas.</div>
+    <div><b>Faqat o'zgarishni yozing</b>Hamma breakpoint'ga class yozish shart emas, faqat dizayn o'zgaradigan joyga.</div>
+    <div><b>Viewport meta</b>Usiz telefon sahifani kichraytirib ko'rsatadi, prefikslar ishlamaydi.</div>
+    <div><b>Mobil menyu — juft class</b><code>hidden md:flex</code> va <code>md:hidden</code> doim birga ishlatiladi.</div>
+    <div><b>Tekshirish</b>DevTools'da 375 / 768 / 1280px — va oraliqlarda ham.</div>
+  </div>
+
+  <h3 style="margin-top:30px">Savol-javob</h3>
+  <div class="quiz">
+    <div class="q">
+      <p>1. Tailwind'da "mobile-first" tamoyili nimani anglatadi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Prefikssiz yozilgan qiymat har doim telefon (eng kichik ekran) uchun boshlang'ich holat hisoblanadi; <code>sm:</code>, <code>md:</code>, <code>lg:</code> kabi prefikslar esa shundan kattaroq ekranlarda uni bekor qilib, o'z qiymatini qo'yadi.</div>
+    </div>
+    <div class="q">
+      <p>2. <code class="inline">md:</code> prefiksi qaysi kenglikdan boshlab, va qaysi ekranlarda ishlaydi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">768px va undan katta <b>hamma</b> ekranlarda (planshet, noutbuk, monitor). <code>sm:</code> — 640px, <code>lg:</code> — 1024px, <code>xl:</code> — 1280px dan boshlab ishlaydi.</div>
+    </div>
+    <div class="q">
+      <p>3. <code class="inline">class="sm:text-sm md:text-lg"</code> yozilsa, 400px ekranda nima bo'ladi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans"><code>sm:</code> 640px dan boshlab ishlaydi, shuning uchun 400px da <code>text-sm</code> qo'llanmaydi — matn standart o'lchamda (<code>text-base</code>) chiqadi. Telefon uchun qiymat prefikssiz yozilishi kerak: <code>text-sm md:text-lg</code>.</div>
+    </div>
+    <div class="q">
+      <p>4. Nima uchun <code class="inline">hidden md:flex</code> bilan <code class="inline">md:hidden</code> ko'pincha birga ishlatiladi?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans">Birinchisi asosiy menyuni telefonda yashirib, 768px'dan boshlab ko'rsatadi; ikkinchisi esa burger tugmasini faqat telefonda ko'rsatib, kattaroq ekranda yashiradi. Ikkalasi birga bo'lmasa, telefon foydalanuvchisi menyuga umuman kira olmay qoladi.</div>
+    </div>
+    <div class="q">
+      <p>5. Telefonda <code class="inline">md:</code> umuman ishlamayapti, sahifa kichraytirilgan kompyuterdek ko'rinadi. Birinchi nimani tekshirasiz?</p>
+      <button type="button">Javobni ko'rish</button>
+      <div class="ans"><code>&lt;head&gt;</code> ichida <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code> tegi borligini. Usiz telefon sahifani taxminan 980px kenglikda ko'rsatadi.</div>
+    </div>
+  </div>
+
+  <div class="lesson-jump">
+    <a href="../11-tailwind-layout/index.html"><b>Oldingi modul</b><span>← 11-modul: Tailwind CSS — layout</span></a>
+    <a href="../13-tailwind-animatsiya/index.html"><b>Keyingi modul</b><span>13-modul: Tailwind CSS — animatsiya, interaktivlik va dark mode →</span></a>
+  </div>
+</section>
+
+</main>
+
+<div class="deck-nav">
+  <button data-prev type="button" title="Oldingi (←)">‹</button>
+  <span class="hint">← → varaqlash · <kbd>O</kbd> ro'yxat · <kbd>F</kbd> to'liq ekran</span>
+  <button data-next type="button" title="Keyingi (→)">›</button>
+</div>
+
+<div class="deck-overview"><h3>Slaydlar ro'yxati</h3><div class="ov-grid"></div></div>
+
+<script src="../assets/js/deck.js"></script>
+</body>
+</html>
